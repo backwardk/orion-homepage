@@ -32,7 +32,7 @@
 :where(.page) :where(h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
 :where(.page) :where(ol, ul) { list-style: none; }
 .page a { color: inherit; text-decoration: none; }
-.page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:where(.page) :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .page :is(a, button):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .page ::selection { background: var(--red); color: var(--paper); }
 .page section { scroll-margin-top: 72px; }
@@ -154,24 +154,70 @@
 .memory footer { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
 
-/* 贰 动画 */
-.eras { border-top: 1px solid var(--ink); }
-.era { display: grid; gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--hair); }
-@media (min-width: 700px) { .era { grid-template-columns: 140px minmax(0, 1fr); } }
-.era h3 { font-family: var(--serif); font-size: 14px; color: var(--ink-2); font-weight: 500; letter-spacing: 0.1em; padding-top: 4px; }
-.era ul { display: flex; flex-wrap: wrap; gap: 6px 0; }
-.era li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.era li:not(:last-child)::after { content: "·"; color: var(--hair); margin: 0 12px 0 4px; }
-.animeTitle { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.6; }
-.animeTitle::before { content: "《"; color: var(--ink-2); font-weight: 400; }
-.animeTitle::after { content: "》"; color: var(--ink-2); font-weight: 400; }
-:global(html[lang="en"]) .animeTitle::before, :global(html[lang="en"]) .animeTitle::after { content: none; }
-.animeNote { font-size: 13px; color: var(--ink-2); }
-.animeTag { font-size: 12px; color: var(--red); border: 1px solid var(--red); padding: 0 6px; line-height: 1.6; }
-.eraNow .animeTitle { font-size: 24px; }
-.observation { padding: 20px 0 0; }
-.obsLabel { font-family: var(--serif); font-weight: 900; color: var(--red); font-size: 14px; letter-spacing: 0.2em; }
-.observation p:last-child { margin-top: 8px; font-family: var(--serif); font-size: 18px; line-height: 1.85; max-width: 34em; }
+/* 贰 动画：一整排书架。分组之间用深色「书立」隔开；书脊竖排书名，尺寸与颜色由标题决定。 */
+.bookcase { display: flex; flex-direction: column; gap: 10px; }
+.bookcase > .hint { margin: 0 0 12px; }
+.shelf { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 34px; padding-top: 18px; }
+.group { display: flex; align-items: flex-end; gap: 2px; padding-right: 10px; border-bottom: 7px solid var(--ink); position: relative; }
+.group::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 7px; background: linear-gradient(color-mix(in srgb, var(--ink) 18%, transparent), transparent); }
+.bookend {
+  width: 26px; height: 112px; margin-right: 6px; display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--paper); writing-mode: vertical-rl;
+  font-family: var(--serif); font-weight: 900; font-size: 13px; letter-spacing: 0.3em;
+  clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+  padding-top: 10px;
+}
+.spine {
+  --tone: #e6dccb; --text: var(--ink); --rule: color-mix(in srgb, var(--ink) 40%, transparent);
+  position: relative; width: var(--w); height: var(--h); flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 20px 0 9px; background: var(--tone); color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--ink) 50%, transparent); border-bottom: 0; border-radius: 2px 2px 0 0;
+  box-shadow: inset 4px 0 0 rgb(255 255 255 / 0.22), inset -4px 0 0 rgb(0 0 0 / 0.08);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.spine::before, .spine::after { content: ""; position: absolute; left: 5px; right: 5px; height: 2px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.spine::before { top: 8px; }
+.spine::after { bottom: 30px; }
+.spine:hover { transform: translateY(-6px); }
+.spine[aria-pressed="true"] { transform: translateY(-16px); }
+.spine[aria-pressed="true"]::after { border-color: var(--red); }
+.spineTitle {
+  writing-mode: vertical-rl; font-family: var(--serif); font-weight: 700; font-size: 14px; letter-spacing: 0.1em;
+  line-height: 1; max-height: calc(var(--h) - 66px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.spineYear { font-family: var(--mono); font-size: 9.5px; opacity: 0.7; }
+.tone0 { --tone: #e8dfcf; }
+.tone1 { --tone: #d8cdb8; }
+.tone2 { --tone: #cfd6cf; }
+.tone3 { --tone: #3a332b; --text: #efe7d8; --rule: rgb(239 231 216 / 0.45); }
+.tone4 { --tone: #e2d0c0; }
+.tone5 { --tone: #45556a; --text: #eef0f2; --rule: rgb(238 240 242 / 0.45); }
+:global(.dark) .tone0 { --tone: #2b2721; }
+:global(.dark) .tone1 { --tone: #353026; }
+:global(.dark) .tone2 { --tone: #262c27; }
+:global(.dark) .tone3 { --tone: #d9cfbd; --text: #1d1a16; --rule: rgb(29 26 22 / 0.4); }
+:global(.dark) .tone4 { --tone: #332720; }
+:global(.dark) .tone5 { --tone: #50627a; --text: #eef0f2; }
+.ribbon { position: absolute; top: -1px; right: 6px; width: 8px; height: 40px; background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.current .spineTitle { color: var(--red); }
+.tone3.current .spineTitle, .tone5.current .spineTitle { color: #ffb4a3; }
+
+.entry { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--hair); display: grid; gap: 4px; animation: fade .4s ease both; }
+.entry dd { margin: 0; }
+.entryShelf { font-family: var(--serif); font-size: 13px; color: var(--red); letter-spacing: 0.1em; }
+.entryTitle { font-family: var(--serif); font-weight: 900; font-size: 22px; }
+.entryMeta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--ink-2); }
+.entryMeta span + span::before { content: "·"; margin-right: 14px; color: var(--hair); }
+.entryMeta span:first-child { font-family: var(--serif); }
+
+@media (max-width: 520px) {
+  .group { gap: 1px; padding-right: 6px; }
+  .bookend { width: 20px; height: 90px; font-size: 11px; margin-right: 3px; }
+  .spine { width: calc(var(--w) * 0.8); height: calc(var(--h) * 0.86); padding-top: 18px; }
+  .spineTitle { font-size: 12.5px; letter-spacing: 0.04em; max-height: calc(var(--h) * 0.86 - 60px); }
+  .spineYear { font-size: 8.5px; }
+}
 
 /* 叁 作品 */
 .works { border-top: 1px solid var(--ink); }
@@ -204,6 +250,10 @@
 .openers li { border-bottom: 1px solid var(--hair); }
 .openers a { display: block; padding: 11px 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.7; }
 .openers a:hover { color: var(--red); }
+.emails { display: grid; gap: 10px; }
+.emails .email { display: grid; grid-template-columns: 4.5em minmax(0, auto) auto; justify-content: start; align-items: baseline; column-gap: 14px; }
+.emails .email a { font-size: 16px; overflow-wrap: anywhere; }
+.emailLabel { font-size: 12.5px; color: var(--ink-2); }
 .email { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
 .email a { font-family: var(--mono); font-size: 18px; border-bottom: 1.5px solid var(--red); }
 .email button { min-height: 36px; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }

@@ -44,7 +44,7 @@ export const aboutCopy = {
     anime: {
       no: { zh: "贰", en: "II" },
       title: { zh: "我在看的", en: "What I watch" },
-      margin: { zh: "看的类型很杂，2021 年至今的大部分热门番也都看过。这里只列一部分。", en: "I watch widely and have seen most of the big shows since 2021. This is only part of it." }
+      margin: { zh: "看的类型很杂，2021 年至今的大部分热门番也都看过。书架上只摆了一部分。", en: "I watch widely and have seen most of the big shows since 2021. Only some are on the shelf." }
     },
     works: {
       no: { zh: "叁", en: "III" },
@@ -81,6 +81,10 @@ export const aboutCopy = {
     hours: { zh: "小时", en: "h" },
     readNote: { zh: "延伸阅读：为什么我依然喜欢单机游戏", en: "Further reading: Why I still love single-player games" }
   },
+  anime: {
+    pick: { zh: "点一本书脊，看它的书目。", en: "Pick a spine to see its entry." },
+    original: { zh: "原名", en: "Original title" }
+  },
   works: {
     role: { zh: "我做的部分", en: "My part" },
     roleBody: {
@@ -99,6 +103,7 @@ export const aboutCopy = {
     playBody: { zh: "最近常玩活侠传、CS2 和塔科夫，单机也随时可以聊。带一句开场白来：", en: "Mostly Legend of Mortal, CS2 and Tarkov lately, and always happy to talk single-player. Bring an opening line:" },
     formal: { zh: "正式联系", en: "Get in touch" },
     formalBody: { zh: "求学、新的工作方向或合作，都欢迎发邮件。", en: "For study, new career directions or collaboration, please email." },
+    qq: { zh: "QQ 邮箱", en: "QQ Mail" },
     copy: { zh: "复制", en: "Copy" },
     copied: { zh: "已复制", en: "Copied" },
     copyFailed: { zh: "复制失败，请手动选择", en: "Copy failed, select manually" },
@@ -110,49 +115,68 @@ export const aboutCopy = {
   }
 } satisfies Record<string, unknown>;
 
-/* ---------- 动画年表 ---------- */
+/* ---------- 动画书架 ---------- */
 
-export type AnimeItem = { title: L; note?: L; tag?: L };
-export type AnimeEra = { id: string; label: L; items: AnimeItem[] };
+/** 书架上的一本：只记录客观书目信息（原名、年份、原作、形式），不写评语。 */
+export type AnimeItem = {
+  title: L;
+  original: string;
+  year: string;
+  creator: L;
+  medium: L;
+  current?: boolean;
+};
+export type AnimeShelf = { id: string; label: L; hint: L; items: AnimeItem[] };
 
-export const animeEras: AnimeEra[] = [
+const tv: L = { zh: "动画", en: "Anime" };
+const manga: L = { zh: "漫画", en: "Manga" };
+const web: L = { zh: "网络动画", en: "Web animation" };
+const western: L = { zh: "美国动画", en: "American animation" };
+
+export const animeShelves: AnimeShelf[] = [
   {
-    id: "now",
-    label: { zh: "现在", en: "Now" },
-    items: [{ title: { zh: "药屋少女的呢喃", en: "The Apothecary Diaries" }, tag: { zh: "在看", en: "Watching" } }]
-  },
-  {
-    id: "stayed",
-    label: { zh: "留下感触的", en: "Ones that stayed" },
+    id: "desk",
+    label: { zh: "案头", en: "On the desk" },
+    hint: { zh: "正在看", en: "Watching now" },
     items: [
-      { title: { zh: "夏日重现", en: "Summer Time Rendering" }, note: { zh: "精品。", en: "A gem." } },
-      { title: { zh: "Re：从零开始的异世界生活", en: "Re:Zero" } },
-      { title: { zh: "无职转生", en: "Mushoku Tensei" } },
-      { title: { zh: "灵能百分百", en: "Mob Psycho 100" }, note: { zh: "好看。", en: "Great." } },
-      { title: { zh: "碧蓝之海", en: "Grand Blue" }, note: { zh: "好看。", en: "Great." } },
-      { title: { zh: "罗小黑战记", en: "The Legend of Hei" } },
-      { title: { zh: "异世界舅舅", en: "Uncle from Another World" }, note: { zh: "也可以。", en: "Not bad." } },
-      { title: { zh: "降世神通", en: "Avatar: The Last Airbender" }, note: { zh: "老动画。", en: "An old one." } },
-      { title: { zh: "火影忍者", en: "Naruto" }, note: { zh: "老动画。", en: "An old one." } }
+      { title: { zh: "药屋少女的呢喃", en: "The Apothecary Diaries" }, original: "薬屋のひとりごと", year: "2023", creator: { zh: "原作 日向夏", en: "Original by Natsu Hyūga" }, medium: tv, current: true }
     ]
   },
   {
-    id: "manga",
-    label: { zh: "追过的漫画", en: "Manga I followed" },
+    id: "shelf",
+    label: { zh: "书架", en: "The shelf" },
+    hint: { zh: "看过，留下了印象", en: "Watched, and they stayed" },
     items: [
-      { title: { zh: "间谍过家家", en: "SPY×FAMILY" } },
-      { title: { zh: "一人之下", en: "The Outcast" } }
+      { title: { zh: "夏日重现", en: "Summer Time Rendering" }, original: "サマータイムレンダ", year: "2022", creator: { zh: "原作 田中靖规", en: "Original by Yasuki Tanaka" }, medium: tv },
+      { title: { zh: "Re：从零开始的异世界生活", en: "Re:Zero" }, original: "Re:ゼロから始める異世界生活", year: "2016", creator: { zh: "原作 长月达平", en: "Original by Tappei Nagatsuki" }, medium: tv },
+      { title: { zh: "无职转生", en: "Mushoku Tensei" }, original: "無職転生", year: "2021", creator: { zh: "原作 理不尽な孙の手", en: "Original by Rifujin na Magonote" }, medium: tv },
+      { title: { zh: "灵能百分百", en: "Mob Psycho 100" }, original: "モブサイコ100", year: "2016", creator: { zh: "原作 ONE", en: "Original by ONE" }, medium: tv },
+      { title: { zh: "碧蓝之海", en: "Grand Blue" }, original: "ぐらんぶる", year: "2018", creator: { zh: "原作 井上坚二 / 吉冈公威", en: "Original by Kenji Inoue & Kimitake Yoshioka" }, medium: tv },
+      { title: { zh: "异世界舅舅", en: "Uncle from Another World" }, original: "異世界おじさん", year: "2022", creator: { zh: "原作 殆ど死んでいる", en: "Original by Hotondoshindeiru" }, medium: tv },
+      { title: { zh: "罗小黑战记", en: "The Legend of Hei" }, original: "罗小黑战记", year: "2011", creator: { zh: "导演 MTJJ", en: "Directed by MTJJ" }, medium: web },
+      { title: { zh: "降世神通", en: "Avatar: The Last Airbender" }, original: "Avatar: The Last Airbender", year: "2005", creator: { zh: "Nickelodeon", en: "Nickelodeon" }, medium: western },
+      { title: { zh: "火影忍者", en: "Naruto" }, original: "NARUTO -ナルト-", year: "2002", creator: { zh: "原作 岸本齐史", en: "Original by Masashi Kishimoto" }, medium: tv }
     ]
   },
   {
-    id: "early",
-    label: { zh: "入坑的时候", en: "Where it started" },
+    id: "serial",
+    label: { zh: "连载", en: "Serials" },
+    hint: { zh: "追过的漫画", en: "Manga I followed" },
     items: [
-      { title: { zh: "我的青春恋爱物语果然有问题", en: "My Teen Romantic Comedy SNAFU" }, note: { zh: "很早之前看的。最近买了原著小说，读到第一卷。", en: "Watched it long ago. Recently bought the light novels; I'm on volume one." } },
-      { title: { zh: "妖精的尾巴", en: "Fairy Tail" } },
-      { title: { zh: "魔法禁书目录", en: "A Certain Magical Index" } },
-      { title: { zh: "某科学的超电磁炮", en: "A Certain Scientific Railgun" } },
-      { title: { zh: "狐妖小红娘", en: "Fox Spirit Matchmaker" }, note: { zh: "一开始很喜欢，后来质量下滑，就没再追了。", en: "Loved it at first; stopped when the quality dropped." } }
+      { title: { zh: "间谍过家家", en: "SPY×FAMILY" }, original: "SPY×FAMILY", year: "2019", creator: { zh: "作者 远藤达哉", en: "By Tatsuya Endo" }, medium: manga },
+      { title: { zh: "一人之下", en: "The Outcast" }, original: "一人之下", year: "2015", creator: { zh: "作者 米二", en: "By Mi Er" }, medium: manga }
+    ]
+  },
+  {
+    id: "origin",
+    label: { zh: "来处", en: "Where it began" },
+    hint: { zh: "最早的那几部", en: "The first few" },
+    items: [
+      { title: { zh: "我的青春恋爱物语果然有问题", en: "My Teen Romantic Comedy SNAFU" }, original: "やはり俺の青春ラブコメはまちがっている。", year: "2013", creator: { zh: "原作 渡航", en: "Original by Wataru Watari" }, medium: tv },
+      { title: { zh: "妖精的尾巴", en: "Fairy Tail" }, original: "FAIRY TAIL", year: "2009", creator: { zh: "原作 真岛浩", en: "Original by Hiro Mashima" }, medium: tv },
+      { title: { zh: "魔法禁书目录", en: "A Certain Magical Index" }, original: "とある魔術の禁書目録", year: "2008", creator: { zh: "原作 镰池和马", en: "Original by Kazuma Kamachi" }, medium: tv },
+      { title: { zh: "某科学的超电磁炮", en: "A Certain Scientific Railgun" }, original: "とある科学の超電磁砲", year: "2009", creator: { zh: "原作 镰池和马 / 冬川基", en: "Original by Kazuma Kamachi & Motoi Fuyukawa" }, medium: tv },
+      { title: { zh: "狐妖小红娘", en: "Fox Spirit Matchmaker" }, original: "狐妖小红娘", year: "2015", creator: { zh: "原作 庹小新", en: "Original by Tuo Xiaoxin" }, medium: web }
     ]
   }
 ];

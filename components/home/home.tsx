@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/language-provider";
 import { Toggles } from "@/components/profile/fog-map";
-import { aboutCopy as a, animeEras, works } from "@/data/about";
+import { aboutCopy as a, animeShelves, works, type AnimeItem } from "@/data/about";
 import { articles } from "@/data/articles";
 import { gameCartridges } from "@/data/game-cartridges";
 import { steamProfileUrl, steamStats } from "@/data/games";
@@ -242,27 +242,59 @@ function Games() {
 
 /* ---------- 贰 动画 ---------- */
 
+/** 用标题生成稳定的「书脊」尺寸与纸色，让每本书看起来不一样，但每次渲染都相同。 */
+function spineLook(item: AnimeItem) {
+  let hash = 0;
+  for (const ch of item.title.zh + item.year) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return { height: 168 + (hash % 6) * 9, width: 38 + ((hash >>> 4) % 4) * 4, tone: (hash >>> 8) % 6 };
+}
+
 function Anime() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const all = animeShelves.flatMap((shelf) => shelf.items.map((item) => ({ item, shelf })));
+  const [picked, setPicked] = useState(all.find(({ item }) => item.current)?.item.title.zh ?? all[0].item.title.zh);
+  const selected = all.find(({ item }) => item.title.zh === picked)!;
+
   return (
-    <>
-      <div className={styles.eras}>
-        {animeEras.map((era) => (
-          <div key={era.id} className={`${styles.era} ${era.id === "now" ? styles.eraNow : ""}`}>
-            <h3>{t(era.label)}</h3>
-            <ul>
-              {era.items.map((item) => (
-                <li key={item.title.zh}>
-                  <span className={styles.animeTitle}>{t(item.title)}</span>
-                  {item.tag && <span className={styles.animeTag}>{t(item.tag)}</span>}
-                  {item.note && <span className={styles.animeNote}>{t(item.note)}</span>}
-                </li>
-              ))}
-            </ul>
+    <div className={styles.bookcase}>
+      <p className={styles.hint}>{t(a.anime.pick)}</p>
+      <div className={styles.shelf}>
+        {animeShelves.map((shelf) => (
+          <div key={shelf.id} className={styles.group} role="group" aria-label={`${t(shelf.label)} · ${t(shelf.hint)}`}>
+            <span className={styles.bookend} aria-hidden="true">{t(shelf.label)}</span>
+            {shelf.items.map((item) => {
+              const look = spineLook(item);
+              const active = item.title.zh === picked;
+              return (
+                <button
+                  key={item.title.zh}
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={`${t(item.title)} · ${item.year}`}
+                  className={`${styles.spine} ${styles[`tone${look.tone}`]} ${item.current ? styles.current : ""}`}
+                  style={{ ["--h" as string]: `${look.height}px`, ["--w" as string]: `${look.width}px` }}
+                  onClick={() => setPicked(item.title.zh)}
+                >
+                  <span className={styles.spineTitle} lang={language === "zh" ? "zh-CN" : "en"}>{t(item.title)}</span>
+                  <span className={styles.spineYear}>{item.year}</span>
+                  {item.current && <span className={styles.ribbon} aria-hidden="true" />}
+                </button>
+              );
+            })}
           </div>
         ))}
       </div>
-    </>
+      <dl className={styles.entry} aria-live="polite" key={picked}>
+        <dt className={styles.entryShelf}>{t(selected.shelf.label)} · {t(selected.shelf.hint)}</dt>
+        <dd className={styles.entryTitle}>{language === "zh" ? `《${selected.item.title.zh}》` : selected.item.title.en}</dd>
+        <dd className={styles.entryMeta}>
+          {selected.item.original !== t(selected.item.title) && <span lang="ja">{selected.item.original}</span>}
+          <span>{selected.item.year}</span>
+          <span>{t(selected.item.creator)}</span>
+          <span>{t(selected.item.medium)}</span>
+        </dd>
+      </dl>
+    </div>
   );
 }
 
@@ -326,17 +358,21 @@ function Notes() {
 
 function Contact() {
   const { t } = useLanguage();
-  const [copy, setCopy] = useState<"" | "ok" | "fail">("");
+  const [copy, setCopy] = useState<{ address: string; state: "ok" | "fail" } | null>(null);
   const openers = matchTags.filter((tag) => ["fps", "colony", "wuxia", "souls"].includes(tag.id));
+  const addresses = [
+    { label: "Gmail", address: siteConfig.gmail },
+    { label: a.contact.qq, address: siteConfig.email }
+  ];
 
-  async function doCopy() {
+  async function doCopy(address: string) {
     try {
-      await navigator.clipboard.writeText(siteConfig.email);
-      setCopy("ok");
+      await navigator.clipboard.writeText(address);
+      setCopy({ address, state: "ok" });
     } catch {
-      setCopy("fail");
+      setCopy({ address, state: "fail" });
     }
-    setTimeout(() => setCopy(""), 2500);
+    setTimeout(() => setCopy(null), 2500);
   }
 
   return (
@@ -358,10 +394,17 @@ function Contact() {
       <div>
         <h3 className={styles.h3}>{t(a.contact.formal)}</h3>
         <p className={styles.para}>{t(a.contact.formalBody)}</p>
-        <p className={styles.email}>
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-          <button type="button" onClick={doCopy}>{copy === "ok" ? t(a.contact.copied) : copy === "fail" ? t(a.contact.copyFailed) : t(a.contact.copy)}</button>
-        </p>
+        <ul className={styles.emails}>
+          {addresses.map(({ label, address }) => (
+            <li key={address} className={styles.email}>
+              <span className={styles.emailLabel}>{typeof label === "string" ? label : t(label)}</span>
+              <a href={`mailto:${address}`}>{address}</a>
+              <button type="button" onClick={() => doCopy(address)}>
+                {copy?.address === address ? t(copy.state === "ok" ? a.contact.copied : a.contact.copyFailed) : t(a.contact.copy)}
+              </button>
+            </li>
+          ))}
+        </ul>
         <a className={styles.link} href={siteConfig.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </div>
