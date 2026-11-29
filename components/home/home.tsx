@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/language-provider";
 import { Toggles } from "@/components/profile/fog-map";
 import { aboutCopy as a, animeShelves, works, type AnimeItem } from "@/data/about";
 import { articles } from "@/data/articles";
-import { gameCartridges } from "@/data/game-cartridges";
+import { featuredSaves } from "@/data/game-cartridges";
 import { steamProfileUrl, steamStats } from "@/data/games";
 import { gameName, hourSegments, matchTags, threads, versusShare } from "@/data/profile";
 import { siteConfig } from "@/data/site-config";
@@ -175,8 +175,8 @@ function Hero() {
 
 function Games() {
   const { t, language } = useLanguage();
-  const [slot, setSlot] = useState(gameCartridges[0].id);
-  const current = gameCartridges.find((game) => game.id === slot)!;
+  const [slot, setSlot] = useState(featuredSaves[0].id);
+  const current = featuredSaves.find((game) => game.id === slot)!;
   const total = hourSegments.reduce((sum, segment) => sum + segment.hours, 0);
   const note = articles.find((article) => article.slug === "single-player-games");
 
@@ -196,7 +196,7 @@ function Games() {
         </div>
         <figcaption>{t(a.games.memoryLabel)}</figcaption>
         <div className={styles.strip}>
-          {gameCartridges.map((game) => (
+          {featuredSaves.map((game) => (
             <span key={game.id} className={styles.sRed} style={{ flexGrow: 1 }}>{t(gameName(game.appId))}</span>
           ))}
         </div>
@@ -223,7 +223,7 @@ function Games() {
       <h3 className={styles.h3}>{t(a.games.savesTitle)}</h3>
       <p className={styles.hint}>{t(a.games.savesHint)}</p>
       <div className={styles.covers} role="group" aria-label={t(a.games.savesTitle)}>
-        {gameCartridges.map((game) => (
+        {featuredSaves.map((game) => (
           <button key={game.id} type="button" aria-pressed={slot === game.id} onClick={() => setSlot(game.id)} className={styles.cover}>
             <Image src={`${basePath}${game.coverImage}`} alt="" width={160} height={240} />
             <span>{t(gameName(game.appId))}</span>

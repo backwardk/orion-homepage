@@ -32,7 +32,8 @@ const shortNames: Record<number, L> = {
   275850: { zh: "无人深空", en: "No Man's Sky" },
   1245620: { zh: "艾尔登法环", en: "Elden Ring" },
   1859910: { zh: "活侠传", en: "Legend of Mortal" },
-  2277560: { zh: "明末：渊虚之羽", en: "WUCHANG" }
+  2277560: { zh: "明末：渊虚之羽", en: "WUCHANG" },
+  4115450: { zh: "影之刃零", en: "Phantom Blade Zero" }
 };
 
 export function gameName(appId: number): L {

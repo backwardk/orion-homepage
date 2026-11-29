@@ -143,5 +143,38 @@ export const gameCartridges: GameCartridge[] = [
       en: "The Civilization series holds a singular place in my memory of strategy games. Civilization V first led me into the genre, while Civilization VI continues the pleasure of thinking, planning, and inevitably playing just one more turn."
     },
     accent: "yellow"
+  },
+  {
+    id: "phantom-blade-zero",
+    appId: 4115450,
+    title: "影之刃零",
+    coverImage: "/games/covers/phantom-blade-zero.jpg",
+    genre: { zh: "武侠动作", en: "Wuxia Action" },
+    playtimeHours: 44.8,
+    features: [{ zh: "武侠动作", en: "Wuxia action" }, { zh: "刀光连招", en: "Blade combos" }, { zh: "东方美学", en: "Eastern aesthetics" }],
+    memory: {
+      zh: "像一卷缓缓铺开的长卷。起笔平淡，越往后墨色越浓、刀光越亮；收笔处没有惊雷，只是稳稳落下——不算惊艳，却也不负这一路风尘。",
+      en: "Like a scroll slowly unrolled: a plain opening, then ink that deepens and blades that brighten as it goes. The final stroke brings no thunder, only a steady close: not dazzling, but worthy of the road travelled."
+    },
+    accent: "coral"
+  },
+  {
+    id: "tale-of-immortal",
+    appId: 1468810,
+    title: "鬼谷八荒",
+    coverImage: "/games/covers/tale-of-immortal.jpg",
+    genre: { zh: "修仙模拟", en: "Cultivation Sim" },
+    playtimeHours: 105.8,
+    features: [{ zh: "修仙世界", en: "Cultivation" }, { zh: "开放成长", en: "Open growth" }, { zh: "随机际遇", en: "Encounters" }],
+    memory: {
+      zh: "从一介无名散修起步，机缘、因果与人情一点点铺成自己的道途。路上的偶然总比必然多，可正是这些偶然，让百年修行有了分量。",
+      en: "It begins with a nameless wandering cultivator; chance encounters, karma and human ties slowly pave a path of one's own. There is always more chance than certainty along the way, and that is what gives a century of cultivation its weight."
+    },
+    accent: "teal"
   }
 ];
+
+/** 首页「六个存档」的顺序（由本人挑选）。其余条目仍保留给迷雾地图等页面使用。 */
+export const featuredSaveIds = ["legend-of-mortal", "baldurs-gate-3", "oxygen-not-included", "civilization-vi", "phantom-blade-zero", "tale-of-immortal"] as const;
+
+export const featuredSaves = featuredSaveIds.map((id) => gameCartridges.find((game) => game.id === id)!);
