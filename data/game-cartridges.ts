@@ -69,8 +69,8 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 108.7,
     features: [{ zh: "高度自由", en: "Open-ended" }, { zh: "分支叙事", en: "Branching story" }, { zh: "创意解法", en: "Creative solutions" }],
     memory: {
-      zh: "于我而言，它最可贵之处在于近乎无边界的自由。玩家的构想往往能够在游戏中获得回应，由此形成丰富而独特的创造空间。我也因此期待，未来能有一部武侠题材作品抵达相近的高度。",
-      en: "What I value most is its nearly boundless freedom. The game often responds to the player's ideas, creating a rich and distinctive space for invention. It also makes me hope that one day a wuxia game might reach a similar height."
+      zh: "它最珍贵的，是一种近乎无边的自由：你心里起了什么念头，世界大多接得住。合上游戏时我常想，若有一日，江湖也能这样回应一个人的奇思，该有多好。",
+      en: "Its rarest gift is a freedom with almost no edges: whatever notion crosses your mind, the world can usually catch it. Closing the game, I often think how good it would be if a jianghu could one day answer a wanderer's fancies the same way."
     },
     accent: "coral"
   },
@@ -83,8 +83,8 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 74.3,
     features: [{ zh: "自由探索", en: "Exploration" }, { zh: "环境叙事", en: "Worldbuilding" }, { zh: "难度挑战", en: "Challenge" }],
     memory: {
-      zh: "它将探索未知的乐趣与高难度挑战带来的成就感结合在一起。旅程虽然艰难，但也正因如此，每一次发现与突破都显得更加珍贵。这种体验十分符合我的个人喜好。",
-      en: "It brings together the pleasure of exploring the unknown and the satisfaction of overcoming demanding challenges. The journey is difficult, yet that difficulty gives every discovery and breakthrough greater weight. It is an experience closely aligned with my own taste."
+      zh: "交界地从不解释自己，只把遗迹、敌人和长路摆在你面前。一次次倒下，又一次次起身；正因为难，每一处新发现、每一次突破，才都有了分量。这样的旅程，正合我意。",
+      en: "The Lands Between never explain themselves; they simply set ruins, enemies and long roads before you. You fall and rise, and fall and rise again, and because it is hard, every discovery and every breakthrough carries weight. A journey like that is exactly to my taste."
     },
     accent: "yellow"
   },
@@ -97,8 +97,8 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 98.2,
     features: [{ zh: "系统联动", en: "Interlocking systems" }, { zh: "基地建设", en: "Base building" }, { zh: "持续优化", en: "Optimization" }],
     memory: {
-      zh: "它是我接触基地建设与系统经营类游戏的入门之作，也是一部颇具代表性的作品。从最初的无从下手，到逐渐理解各项系统之间的联系，这一过程构成了它独特的乐趣。",
-      en: "It was my introduction to base building and systems-driven management, and remains a representative work of the genre. Moving from initial confusion to understanding how its systems connect is a central part of its distinctive appeal."
+      zh: "它领我走进了基地经营的门。起初满屏都是看不懂的管线与气体，后来一根根理清，忽然发现它们早已连成一张网——那一刻的豁然开朗，就是它全部的魅力。",
+      en: "It led me through the door of base-building. At first the screen was a tangle of pipes and gases I couldn't read; then, one line at a time, I traced them until I saw they had long since formed a web. That sudden clearing of the fog is its whole charm."
     },
     accent: "teal"
   },
@@ -111,8 +111,8 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 147.8,
     features: [{ zh: "细腻情感", en: "Subtle emotion" }, { zh: "武侠气韵", en: "Wuxia spirit" }, { zh: "命运选择", en: "Fateful choices" }],
     memory: {
-      zh: "它拥有细腻的情感刻画，也保留了浓郁而纯粹的武侠气质。若要用一句话概括它带给我的感受，便是：“正邪存乎在我，名声留问诸君。”",
-      en: "Its emotional portrayal is delicate, while its wuxia spirit remains rich and sincere. If one line could capture what it leaves with me, it would be: ‘Right and wrong reside within me; reputation is left for others to judge.’"
+      zh: "情意写得细，侠气养得足。江湖不在刀剑多少，而在一个人如何自处——正如那句：「正邪存乎在我，名声留问诸君。」",
+      en: "Its feelings are drawn with a fine brush, its chivalry steeped deep. A jianghu is measured not by how many blades it holds but by how one carries oneself, as the line goes: 'Right and wrong reside within me; reputation is left for others to judge.'"
     },
     accent: "coral"
   },
@@ -139,8 +139,8 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 144.9,
     features: [{ zh: "文明经营", en: "Empire building" }, { zh: "长期规划", en: "Long planning" }, { zh: "多线发展", en: "Many paths" }],
     memory: {
-      zh: "文明系列于我而言，是策略游戏领域的“白月光”。真正引领我进入这一类型的是《文明 5》，而《文明 6》则延续了那份不断思考、规划，并让人忍不住再进行一个回合的乐趣。",
-      en: "The Civilization series holds a singular place in my memory of strategy games. Civilization V first led me into the genre, while Civilization VI continues the pleasure of thinking, planning, and inevitably playing just one more turn."
+      zh: "文明系列是我在策略游戏里的白月光。领我入门的是《文明 5》，而《文明 6》接过了那盏灯：一回合一回合地筹划，看一座城长成一个时代，然后对自己说——再来一回合。",
+      en: "The Civilization series is the first love of my strategy-gaming life. Civilization V led me in; Civilization VI carried the lamp on: planning turn by turn, watching one city grow into an age, then telling myself, just one more turn."
     },
     accent: "yellow"
   },
@@ -175,6 +175,6 @@ export const gameCartridges: GameCartridge[] = [
 ];
 
 /** 首页「六个存档」的顺序（由本人挑选）。其余条目仍保留给迷雾地图等页面使用。 */
-export const featuredSaveIds = ["legend-of-mortal", "baldurs-gate-3", "oxygen-not-included", "civilization-vi", "phantom-blade-zero", "tale-of-immortal"] as const;
+export const featuredSaveIds = ["legend-of-mortal", "baldurs-gate-3", "oxygen-not-included", "civilization-vi", "phantom-blade-zero", "elden-ring"] as const;
 
 export const featuredSaves = featuredSaveIds.map((id) => gameCartridges.find((game) => game.id === id)!);
