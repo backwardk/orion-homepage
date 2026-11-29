@@ -1,51 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeftIcon } from "lucide-react";
-import { siteCopy } from "@/data/site";
+import { TopBar } from "@/components/home/home";
+import { useLanguage } from "@/components/language-provider";
+import { siteConfig } from "@/data/site-config";
+import type { ArticleWithContent } from "@/lib/articles";
 import { formatDate } from "@/lib/format-date";
 import { renderMarkdown } from "@/lib/markdown";
-import type { ArticleWithContent } from "@/lib/articles";
-import { useLanguage } from "@/components/language-provider";
+import home from "@/components/home/home.module.css";
+import styles from "@/components/home/article.module.css";
+
+/** 正文开头若重复了文章标题（## 标题），去掉它，避免标题出现两次。 */
+function withoutLeadingTitle(markdown: string, title: string) {
+  const lines = markdown.trimStart().split("\n");
+  if (lines[0]?.replace(/^##\s+/, "").trim() === title.trim()) return lines.slice(1).join("\n");
+  return markdown;
+}
 
 export function ArticlePageContent({ article }: { article: ArticleWithContent }) {
   const { language, t } = useLanguage();
-  const backLink = { href: "/#garden", label: siteCopy.garden.backHome };
-
   return (
-    <article className="px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
-      <div className="mx-auto max-w-3xl">
-        <Link
-          href={backLink.href}
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
-        >
-          <ArrowLeftIcon className="size-4" aria-hidden="true" />
-          {t(backLink.label)}
-        </Link>
-
-        <header className="mt-10 border-b border-line pb-10">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
-            <span className="text-accent">{t(article.category)}</span>
-            <span aria-hidden="true">/</span>
+    <div className={`${home.page} ${styles.wrap}`}>
+      <TopBar prefix="/" />
+      <main className={styles.article}><article>
+        <Link href="/#notes" className={styles.back}>← {language === "zh" ? "回到手记" : "Back to notes"}</Link>
+        <header className={styles.head}>
+          <p className={styles.meta}>
+            <span className={styles.category}>{t(article.category)}</span>
             <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, language)}</time>
-            <span aria-hidden="true">/</span>
             <span>{t(article.readingTime)}</span>
-          </div>
-          <h1 className="mt-6 font-chinese text-3xl font-semibold leading-snug sm:text-4xl">
-            {t(article.title)}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-muted sm:text-xl sm:leading-9">{t(article.summary)}</p>
-          <div className="mt-7 flex flex-wrap gap-2">
-            {article.tags.map((tag) => (
-              <span key={tag.zh} className="rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-muted">
-                {t(tag)}
-              </span>
-            ))}
-          </div>
+          </p>
+          <h1>{t(article.title)}</h1>
+          <p className={styles.summary}>{t(article.summary)}</p>
         </header>
-
-        <div className="mt-12">{renderMarkdown(article.content[language])}</div>
-      </div>
-    </article>
+        <div className={styles.prose}>{renderMarkdown(withoutLeadingTitle(article.content[language], t(article.title)))}</div>
+        <footer className={styles.end}>
+          <span className={styles.seal} aria-hidden="true">荞</span>
+          <span>{siteConfig.name} · {formatDate(article.publishedAt, language)}</span>
+        </footer>
+      </article></main>
+    </div>
   );
 }

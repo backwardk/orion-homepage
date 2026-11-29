@@ -41,7 +41,7 @@ export function Home() {
 
 /* ---------- 框架 ---------- */
 
-function TopBar() {
+export function TopBar({ prefix = "" }: { prefix?: string }) {
   const { t, language } = useLanguage();
   return (
     <header className={styles.top}>
@@ -51,7 +51,7 @@ function TopBar() {
           <span>{language === "zh" ? "蒋荞宇" : "Orion Jiang"}</span>
         </Link>
         <nav className={styles.nav} aria-label={language === "zh" ? "主导航" : "Main"}>
-          {sectionOrder.map((id) => <a key={id} href={`#${id}`}>{t(a.nav[id])}</a>)}
+          {sectionOrder.map((id) => <a key={id} href={`${prefix}#${id}`}>{t(a.nav[id])}</a>)}
         </nav>
         <Toggles />
       </div>
@@ -260,7 +260,7 @@ function Works() {
 
 function Notes() {
   const { t, language } = useLanguage();
-  const list = articles.filter((article) => article.slug === "single-player-games");
+  const list = ["building-with-ai", "single-player-games"].map((slug) => articles.find((article) => article.slug === slug)).filter((article): article is (typeof articles)[number] => Boolean(article));
   return (
     <ul className={styles.notes}>
       {list.map((article) => (

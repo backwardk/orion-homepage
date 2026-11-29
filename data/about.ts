@@ -173,11 +173,11 @@ export type Work = {
 export const works: Work[] = [
   {
     id: "duty",
-    name: { zh: "消防系统值班日报平台", en: "Fire-system duty log platform" },
+    name: { zh: "值班日报与交接班平台", en: "Duty log & handover platform" },
     year: "2026 · V4",
     problem: {
-      zh: "工厂消防值班每天要记录系统运行状态、处理异常、交接班，还要在早会上汇报。我想让这些事在一个地方完成。",
-      en: "Fire-system duty at a factory means logging system status, handling incidents, handing over shifts and reporting at the morning meeting every day. I wanted all of it in one place."
+      zh: "一线值班团队每天要记录设备运行状态、处理异常、交接班，还要在早会上汇报。我想让这些事在一个地方完成。",
+      en: "A frontline duty team logs equipment status, handles incidents, hands over shifts and reports at the morning meeting every day. I wanted all of it in one place."
     },
     points: [
       { zh: "日报填写、运行状态监视、异常处置、交接班、历史趋势和早会投屏共用一份数据", en: "Logging, status monitoring, incidents, handover, trends and a meeting-screen mode on one data source" },
@@ -189,11 +189,11 @@ export const works: Work[] = [
   },
   {
     id: "ledger",
-    name: { zh: "消防缺失闭环台账", en: "Fire-deficiency closure ledger" },
+    name: { zh: "工程缺陷闭环台账", en: "Deficiency closure ledger" },
     year: "2026",
     problem: {
-      zh: "厂建阶段消防工程的缺失项要在业主、包商和工程师之间来回流转，很容易漏项、断档。",
-      en: "During plant construction, fire-protection deficiencies bounce between owner, contractors and engineers, and items easily slip through."
+      zh: "工程项目里的缺陷项要在业主、承包商和工程师之间来回流转，很容易漏项、断档。",
+      en: "On construction projects, deficiencies bounce between owner, contractors and engineers, and items easily slip through."
     },
     points: [
       { zh: "从登记、包商整改、工程师复查到关闭销项，形成闭环", en: "A closed loop from logging, contractor rectification and engineer review to sign-off" },

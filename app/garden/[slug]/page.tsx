@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticlePageContent } from "@/components/article-page-content";
-import { SiteHeader } from "@/components/site-header";
 import { getArticleSlugs, getArticleWithContent } from "@/lib/articles";
 import { siteConfig } from "@/data/site-config";
-import styles from "@/components/personal-homepage.module.css";
 
 type ArticlePageProps = {
   params: Promise<{
@@ -60,9 +58,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   }
 
   return (
-    <div className={`${styles.page} min-h-screen`}>
-      <SiteHeader mode="main" />
-      <main><ArticlePageContent article={article} /></main>
-    </div>
+    <ArticlePageContent article={article} />
   );
 }

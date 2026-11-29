@@ -28,51 +28,25 @@ export const articles: Article[] = [
     }
   },
   {
-    slug: "long-term-learning",
+    slug: "building-with-ai",
     channel: "main",
     title: {
-      zh: "如何保持长期学习的动力",
-      en: "How to Keep Learning Over Time"
+      zh: "和 AI 一起做工具：我学到的四件事",
+      en: "Building Tools with AI: Four Things I Learned"
     },
-    publishedAt: "2026-02-12",
+    publishedAt: "2026-11-29",
     category: {
-      zh: "学习",
-      en: "Learning"
+      zh: "制作手记",
+      en: "Build Notes"
     },
     tags: [
-      { zh: "长期主义", en: "Long-termism" },
-      { zh: "反馈", en: "Feedback" },
-      { zh: "节奏", en: "Rhythm" }
+      { zh: "AI 协作", en: "AI collaboration" },
+      { zh: "规则", en: "Rules" },
+      { zh: "验收", en: "Verification" }
     ],
     summary: {
-      zh: "关于节奏、反馈和微小积累的一些记录。",
-      en: "Notes on rhythm, feedback, and the quiet force of small accumulation."
-    },
-    readingTime: {
-      zh: "6 分钟阅读",
-      en: "6 min read"
-    }
-  },
-  {
-    slug: "minimalism-thinking",
-    channel: "main",
-    title: {
-      zh: "关于极简主义的一些思考",
-      en: "A Few Thoughts on Minimalism"
-    },
-    publishedAt: "2025-12-18",
-    category: {
-      zh: "设计",
-      en: "Design"
-    },
-    tags: [
-      { zh: "极简主义", en: "Minimalism" },
-      { zh: "清晰", en: "Clarity" },
-      { zh: "生活方式", en: "Lifestyle" }
-    ],
-    summary: {
-      zh: "少不是目的，清晰才是。",
-      en: "Less is not the goal. Clarity is."
+      zh: "代码大部分是 AI 写的。我真正做的，是把模糊的麻烦拆成规则、边界和验收标准。",
+      en: "AI wrote most of the code. My job was turning vague problems into rules, boundaries and acceptance criteria."
     },
     readingTime: {
       zh: "5 分钟阅读",
