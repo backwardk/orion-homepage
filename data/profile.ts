@@ -39,7 +39,8 @@ export function gameName(appId: number): L {
   return shortNames[appId] ?? { zh: String(appId), en: String(appId) };
 }
 
-export const hourSegments: HourSegment[] = steamGames.map((game) => ({
+/** Steam 时长前十（按时长排序）。 */
+export const hourSegments: HourSegment[] = [...steamGames].sort((x, y) => y.playtimeHours - x.playtimeHours).slice(0, 10).map((game) => ({
   appId: game.appId,
   name: gameName(game.appId),
   hours: game.playtimeHours,
@@ -148,7 +149,7 @@ export const threadMatrix: { appId: number; hours: number; marks: Record<ThreadI
   { appId: 1245620, hours: 74.3, marks: { freedom: 1, weight: 2, system: 0, jianghu: 0 } },
   { appId: 457140, hours: 98, marks: { freedom: 1, weight: 1, system: 2, jianghu: 0 } },
   { appId: 289070, hours: 144.9, marks: { freedom: 1, weight: 0, system: 2, jianghu: 0 } },
-  { appId: 1859910, hours: 46, marks: { freedom: 1, weight: 0, system: 0, jianghu: 2 } },
+  { appId: 1859910, hours: 148, marks: { freedom: 1, weight: 0, system: 0, jianghu: 2 } },
   { appId: 1468810, hours: 105.8, marks: { freedom: 2, weight: 0, system: 1, jianghu: 2 } },
   { appId: 2277560, hours: 28.7, marks: { freedom: 0, weight: 2, system: 0, jianghu: 1 } },
   { appId: 275850, hours: 80.9, marks: { freedom: 2, weight: 0, system: 1, jianghu: 0 } }

@@ -99,20 +99,21 @@ export const steamProfileUrl = "https://steamcommunity.com/profiles/765611991806
 
 /**
  * 2026-11-29 同步：Steam 已不向未登录访客公开完整游戏库，
- * 这里只更新了公开资料页能看到的部分（最近游玩的 CS2、塔科夫与新游戏）。
+ * 这里只更新了公开资料页能看到的部分（最近游玩的活侠传、CS2、塔科夫与新游戏）。
  * totalHours 在 6 月数据基础上加上这些增量，是「至少」的下限值。
  */
 export const steamStats = {
   owned: 167,
   played: 106,
-  totalHours: 3998.7,
-  top10Hours: 2817.8,
-  recentTwoWeeksHours: 10.2,
+  totalHours: 4100.7,
+  top10Hours: 2891.6,
+  recentTwoWeeksHours: 33.2,
   syncedAt: "2026-11-29",
   totalIsLowerBound: true
 } as const;
 
 export const recentlyPlayed = [
+  { appId: 1859910, title: "活侠传", playtimeHours: 148, lastPlayed: "2026-11-28" },
   { appId: 730, title: "Counter-Strike 2", playtimeHours: 1157, lastPlayed: "2026-11-28" },
   { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235, lastPlayed: "2026-11-24" },
   { appId: 0, title: "勇者小队全灭了。", playtimeHours: 6.6, lastPlayed: "2026-11-20" }
@@ -130,6 +131,15 @@ export const steamGames: SteamGameEntry[] = [
     coverImage: "/games/covers/civilization-vi.jpg",
     features: [{ zh: "回合策略", en: "Turn-based" }, { zh: "文明经营", en: "Empire building" }, { zh: "多线发展", en: "Many paths" }],
     detail: { zh: "从一座城市开始，把科技、文化、外交和战争串成漫长决策链，常常让人想再进行一个回合。", en: "Starting from one city, science, culture, diplomacy, and war become a long chain of choices that invites one more turn." }
+  },
+  {
+    appId: 1859910,
+    title: "活侠传",
+    playtimeHours: 148,
+    lastPlayed: "2026-11-28",
+    coverImage: "/games/covers/legend-of-mortal.jpg",
+    features: [{ zh: "武侠角色扮演", en: "Wuxia RPG" }, { zh: "细腻情感", en: "Subtle emotion" }, { zh: "命运选择", en: "Fateful choices" }],
+    detail: { zh: "细腻的情感刻画，浓郁而纯粹的武侠气质。", en: "Delicate emotional portrayal and a rich, sincere wuxia spirit." }
   },
   { appId: 1238810, title: "《战地风云 5》", playtimeHours: 140.5, lastPlayed: "2023-11-30" },
   {

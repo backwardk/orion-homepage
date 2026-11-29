@@ -159,6 +159,7 @@ function Games() {
           {t(a.games.total)} <b>{steamStats.totalHours.toLocaleString(language === "zh" ? "zh-CN" : "en-US")}</b> h
         </p>
       </figure>
+      <p className={styles.latest}>{t(a.games.latest)}</p>
 
       <h3 className={styles.h3}>{t(a.games.threadsTitle)}</h3>
       <ul className={styles.threads}>
@@ -216,10 +217,6 @@ function Anime() {
           </div>
         ))}
       </div>
-      <aside className={styles.observation}>
-        <p className={styles.obsLabel}>{t(a.anime.observationLabel)}</p>
-        <p>{t(a.anime.observation)}</p>
-      </aside>
     </>
   );
 }

@@ -108,7 +108,7 @@ export const gameCartridges: GameCartridge[] = [
     title: "活侠传",
     coverImage: "/games/covers/legend-of-mortal.jpg",
     genre: { zh: "武侠角色扮演", en: "Wuxia RPG" },
-    playtimeHours: 46,
+    playtimeHours: 148,
     features: [{ zh: "细腻情感", en: "Subtle emotion" }, { zh: "武侠气韵", en: "Wuxia spirit" }, { zh: "命运选择", en: "Fateful choices" }],
     memory: {
       zh: "它拥有细腻的情感刻画，也保留了浓郁而纯粹的武侠气质。若要用一句话概括它带给我的感受，便是：“正邪存乎在我，名声留问诸君。”",

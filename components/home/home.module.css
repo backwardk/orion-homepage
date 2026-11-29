@@ -116,6 +116,7 @@
 .sSteel { background: var(--steel); color: var(--paper); }
 .sRed { background: var(--red); color: #fbf2e8; }
 .total { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+.latest { font-family: var(--serif); font-size: 16px; line-height: 1.85; padding-left: 16px; border-left: 3px solid var(--red); max-width: 38em; }
 .total b { font-family: var(--mono); font-weight: 500; font-size: 15px; color: var(--ink); }
 
 .threads { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; border-top: 1px solid var(--ink); }

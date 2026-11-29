@@ -54,32 +54,6 @@ export const articles: Article[] = [
     }
   },
   {
-    slug: "tokyo-walk",
-    channel: "main",
-    title: {
-      zh: "东京散步记录",
-      en: "Walking Notes from Tokyo"
-    },
-    publishedAt: "2026-01-24",
-    category: {
-      zh: "旅行",
-      en: "Travel"
-    },
-    tags: [
-      { zh: "东京", en: "Tokyo" },
-      { zh: "散步", en: "Walking" },
-      { zh: "城市观察", en: "City notes" }
-    ],
-    summary: {
-      zh: "街角、书店、咖啡馆，以及一些慢下来的瞬间。",
-      en: "Street corners, bookstores, cafes, and a few moments that asked me to slow down."
-    },
-    readingTime: {
-      zh: "4 分钟阅读",
-      en: "4 min read"
-    }
-  },
-  {
     slug: "minimalism-thinking",
     channel: "main",
     title: {

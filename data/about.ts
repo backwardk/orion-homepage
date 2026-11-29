@@ -14,10 +14,10 @@ export const aboutCopy = {
     contact: { zh: "联系", en: "Contact" }
   },
   hero: {
-    role: { zh: "在职 · 消防工程 · 备考研究生", en: "Working in fire-protection engineering · preparing for grad school" },
+    role: { zh: "在职 · 备考研究生", en: "Working full-time · preparing for grad school" },
     intro: {
-      zh: "白天做消防工程，晚上复习考研。剩下的时间，认真地玩游戏、看动画，也和 AI 一起把工作里的麻烦做成小工具。",
-      en: "Fire-protection engineering by day, grad-school revision by night. In the time left over, I play games and watch anime with care, and build small tools with AI to fix what bothers me at work."
+      zh: "白天上班，晚上复习考研。剩下的时间，认真地玩游戏、看动画，也和 AI 一起把生活和工作里的麻烦做成小工具。",
+      en: "Work by day, grad-school revision by night. In the time left over, I play games and watch anime with care, and build small tools with AI to fix what bothers me at work and at home."
     },
     trait: {
       zh: "我习惯把喜欢的东西想清楚：为什么喜欢，它和我是什么关系。这个网站就是这样一份记录。",
@@ -31,7 +31,7 @@ export const aboutCopy = {
     items: [
       { k: { zh: "在做", en: "Doing" }, v: { zh: "工作 + 备考研究生", en: "Work + grad-school prep" } },
       { k: { zh: "在看", en: "Watching" }, v: { zh: "《药屋少女的呢喃》", en: "The Apothecary Diaries" } },
-      { k: { zh: "在玩", en: "Playing" }, v: { zh: "CS2 · 逃离塔科夫", en: "CS2 · Escape from Tarkov" } }
+      { k: { zh: "在玩", en: "Playing" }, v: { zh: "活侠传 · CS2 · 逃离塔科夫", en: "Legend of Mortal · CS2 · Tarkov" } }
     ],
     synced: { zh: "Steam 数据同步于", en: "Steam data synced" }
   },
@@ -44,7 +44,7 @@ export const aboutCopy = {
     anime: {
       no: { zh: "贰", en: "II" },
       title: { zh: "我在看的", en: "What I watch" },
-      margin: { zh: "2021 年至今的大部分热门番，我也都看过。这里只列留下印象的。", en: "I've seen most of the big shows since 2021. These are the ones that stayed." }
+      margin: { zh: "看的类型很杂，2021 年至今的大部分热门番也都看过。这里只列一部分。", en: "I watch widely and have seen most of the big shows since 2021. This is only part of it." }
     },
     works: {
       no: { zh: "叁", en: "III" },
@@ -71,18 +71,15 @@ export const aboutCopy = {
     hoursLabel: { zh: "时间去了哪里", en: "Where the hours went" },
     memoryLabel: { zh: "记忆留在哪里", en: "Where the memories stayed" },
     total: { zh: "Steam 总时长（至少）", en: "Total Steam hours (at least)" },
+    latest: {
+      zh: "最近又回到了《活侠传》：148 小时，已经超过文明 6，成为我玩得最久的单机游戏。我在等的那个江湖，也许它离得最近。",
+      en: "Lately I've gone back to Legend of Mortal: 148 hours, now past Civilization VI as my most-played single-player game. Of everything, it may be closest to the jianghu I'm waiting for."
+    },
     threadsTitle: { zh: "从我的感想里，能读出四条线索", en: "Four threads run through my notes" },
     savesTitle: { zh: "六个存档，六段原话", en: "Six saves, six notes in my own words" },
     savesHint: { zh: "点一张封面，读我写下的感想。", en: "Pick a cover to read what I wrote." },
     hours: { zh: "小时", en: "h" },
     readNote: { zh: "延伸阅读：为什么我依然喜欢单机游戏", en: "Further reading: Why I still love single-player games" }
-  },
-  anime: {
-    observationLabel: { zh: "一个发现", en: "An observation" },
-    observation: {
-      zh: "Re:0、夏日重现、无职转生——我记住的故事里，很多都关于「重来一次」。这大概和我在游戏里喜欢存档、喜欢「这条路是自己走出来的」是同一件事。",
-      en: "Re:Zero, Summer Time Rendering, Mushoku Tensei: many of the stories I remember are about getting another try. It's probably the same thing that makes me love save files and paths I carve myself."
-    }
   },
   works: {
     role: { zh: "我做的部分", en: "My part" },
@@ -99,9 +96,9 @@ export const aboutCopy = {
   },
   contact: {
     play: { zh: "一起玩", en: "Play together" },
-    playBody: { zh: "最近常玩 CS2 和塔科夫，单机也随时可以聊。带一句开场白来：", en: "Mostly CS2 and Tarkov lately, and always happy to talk single-player. Bring an opening line:" },
+    playBody: { zh: "最近常玩活侠传、CS2 和塔科夫，单机也随时可以聊。带一句开场白来：", en: "Mostly Legend of Mortal, CS2 and Tarkov lately, and always happy to talk single-player. Bring an opening line:" },
     formal: { zh: "正式联系", en: "Get in touch" },
-    formalBody: { zh: "求学、工作或合作相关，请发邮件。", en: "For study, work or collaboration, please email." },
+    formalBody: { zh: "求学、新的工作方向或合作，都欢迎发邮件。", en: "For study, new career directions or collaboration, please email." },
     copy: { zh: "复制", en: "Copy" },
     copied: { zh: "已复制", en: "Copied" },
     copyFailed: { zh: "复制失败，请手动选择", en: "Copy failed, select manually" },
