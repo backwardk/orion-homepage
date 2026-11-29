@@ -23,7 +23,7 @@ import {
   threads,
   versusShare
 } from "@/data/profile";
-import styles from "@/components/profile/profile-home.module.css";
+import styles from "@/components/profile/fog-map.module.css";
 import type { LocalizedText } from "@/types/content";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -97,7 +97,7 @@ function bfsOrder(from: string[]): string[] {
 
 /* ======================================================================= */
 
-export function ProfileHome() {
+export function FogMap() {
   const { t, language } = useLanguage();
   const [order, setOrder] = useState<string[]>([START]);
   const [skipped, setSkipped] = useState(false);
@@ -300,6 +300,7 @@ export function ProfileHome() {
         <div className={styles.mapActions}>
           {!complete && <button type="button" onClick={revealAll}>{t(m.revealAll)}</button>}
           {order.length > 1 && <button type="button" onClick={reset}>{t(m.reset)}</button>}
+          <Link href="/" className={styles.backHome}>{language === "zh" ? "← 回到主页" : "← Back to homepage"}</Link>
           <a href={`mailto:${siteConfig.email}`} className={styles.quickMail}>{siteConfig.email}</a>
         </div>
       </div>
@@ -352,7 +353,7 @@ export function ProfileHome() {
 
 /* ---------- 语言 / 昼夜 ---------- */
 
-function Toggles() {
+export function Toggles() {
   const { language, toggleLanguage, t } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);

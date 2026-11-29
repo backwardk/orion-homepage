@@ -1,5 +1,5 @@
-import { ProfileHome } from "@/components/profile/profile-home";
+import { Home } from "@/components/home/home";
 
-export default function Home() {
-  return <ProfileHome />;
+export default function Page() {
+  return <Home />;
 }

@@ -107,7 +107,7 @@ export const threads: Thread[] = [
     evidence: [
       { appId: 1245620, quote: { zh: "每一次发现与突破都显得更加珍贵。", en: "Every discovery and breakthrough carries greater weight." } },
       { appId: 2277560, quote: { zh: "又一部类魂：明知会反复倒下，还是选了它。", en: "Another soulslike: chosen knowing I would fall again and again." }, inferred: true },
-      { appId: 3932890, quote: { zh: "206 小时：连对抗游戏，我也选了最硬核的那一款。", en: "206 hours: even among shooters, I picked the most unforgiving one." }, inferred: true }
+      { appId: 3932890, quote: { zh: "235 小时：连对抗游戏，我也选了最硬核的那一款。", en: "235 hours: even among shooters, I picked the most unforgiving one." }, inferred: true }
     ]
   },
   {
@@ -166,7 +166,7 @@ export type Tag = {
 export const matchTags: Tag[] = [
   { id: "crpg", label: { zh: "CRPG / 跑团", en: "CRPGs" }, weight: 3, opener: { zh: "你在博德之门 3 里做过最离谱、但游戏居然接住了的事是什么？", en: "What's the most absurd thing you tried in Baldur's Gate 3 that the game actually allowed?" } },
   { id: "souls", label: { zh: "类魂", en: "Soulslike" }, weight: 3, opener: { zh: "哪个 Boss 让你卡得最久？打过去那一刻你在想什么？", en: "Which boss held you up the longest, and what did you think the moment you beat it?" } },
-  { id: "colony", label: { zh: "殖民 / 基地经营", en: "Colony sims" }, weight: 3, opener: { zh: "你的第一个缺氧殖民地是怎么没的？我的是二氧化碳。", en: "How did your first Oxygen Not Included colony die? Mine drowned in CO₂." } },
+  { id: "colony", label: { zh: "殖民 / 基地经营", en: "Colony sims" }, weight: 3, opener: { zh: "你的第一个缺氧殖民地是怎么没的？", en: "How did your first Oxygen Not Included colony die?" } },
   { id: "strategy", label: { zh: "回合策略", en: "4X strategy" }, weight: 2, opener: { zh: "文明系列你最常用哪个文明？「再来一回合」最晚到几点？", en: "Which civ do you always pick, and how late has 'one more turn' kept you up?" } },
   { id: "wuxia", label: { zh: "武侠 / 修仙", en: "Wuxia / Xianxia" }, weight: 3, opener: { zh: "如果有一部「武侠版博德之门」，你希望它先做好哪一点？", en: "If someone made a 'wuxia Baldur's Gate', what should it get right first?" } },
   { id: "space", label: { zh: "太空 / 开放探索", en: "Open exploration" }, weight: 2, opener: { zh: "你在无人深空或者别的开放世界里，见过最想截图的风景是什么？", en: "What's the most screenshot-worthy view you've found in an open world?" } },

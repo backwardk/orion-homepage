@@ -97,17 +97,31 @@ export const gamePreferences: GamePreference[] = [
 
 export const steamProfileUrl = "https://steamcommunity.com/profiles/76561199180646180/games/";
 
+/**
+ * 2026-11-29 同步：Steam 已不向未登录访客公开完整游戏库，
+ * 这里只更新了公开资料页能看到的部分（最近游玩的 CS2、塔科夫与新游戏）。
+ * totalHours 在 6 月数据基础上加上这些增量，是「至少」的下限值。
+ */
 export const steamStats = {
   owned: 167,
   played: 106,
-  totalHours: 3915.6,
-  top10Hours: 2741.3
+  totalHours: 3998.7,
+  top10Hours: 2817.8,
+  recentTwoWeeksHours: 10.2,
+  syncedAt: "2026-11-29",
+  totalIsLowerBound: true
 } as const;
 
+export const recentlyPlayed = [
+  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1157, lastPlayed: "2026-11-28" },
+  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235, lastPlayed: "2026-11-24" },
+  { appId: 0, title: "勇者小队全灭了。", playtimeHours: 6.6, lastPlayed: "2026-11-20" }
+] as const;
+
 export const steamGames: SteamGameEntry[] = [
-  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1108.8, lastPlayed: "2026-06-30", coverImage: "/games/covers/counter-strike-2.jpg" },
+  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1157, lastPlayed: "2026-11-28", coverImage: "/games/covers/counter-strike-2.jpg" },
   { appId: 1172470, title: "Apex Legends", playtimeHours: 672.8, lastPlayed: "2026-06-11", coverImage: "/games/covers/apex-legends.jpg" },
-  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 206.7, lastPlayed: "2026-06-12", coverImage: "/games/covers/escape-from-tarkov.jpg" },
+  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235, lastPlayed: "2026-11-24", coverImage: "/games/covers/escape-from-tarkov.jpg" },
   {
     appId: 289070,
     title: "Sid Meier's Civilization VI",
