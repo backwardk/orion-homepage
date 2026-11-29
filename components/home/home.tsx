@@ -59,6 +59,34 @@ export function TopBar({ prefix = "" }: { prefix?: string }) {
   );
 }
 
+/** 章节题图：钢笔插画，白天与夜间各一张（夜间版已预先反相并烘焙到深色纸底）。 */
+const chapterArt: Record<(typeof sectionOrder)[number], { file: string; w: number; h: number }> = {
+  games: { file: "ch-games", w: 711, h: 900 },
+  anime: { file: "ch-anime", w: 900, h: 758 },
+  works: { file: "ch-works", w: 900, h: 742 },
+  notes: { file: "ch-notes", w: 900, h: 519 },
+  contact: { file: "ch-contact", w: 900, h: 709 }
+};
+
+function ChapterArt({ id }: { id: (typeof sectionOrder)[number] }) {
+  const art = chapterArt[id];
+  return (
+    <div className={styles.chArt} aria-hidden="true">
+      {(["light", "dark"] as const).map((mode) => (
+        <Image
+          key={mode}
+          className={mode === "light" ? styles.deskLight : styles.deskDark}
+          src={`${basePath}/art/${art.file}${mode === "dark" ? "-dark" : ""}.webp`}
+          alt=""
+          width={art.w}
+          height={art.h}
+          sizes="(min-width: 960px) 220px, 150px"
+        />
+      ))}
+    </div>
+  );
+}
+
 function Section({ id, children }: { id: (typeof sectionOrder)[number]; children: React.ReactNode }) {
   const { t } = useLanguage();
   const meta = a.sections[id];
@@ -68,6 +96,7 @@ function Section({ id, children }: { id: (typeof sectionOrder)[number]; children
         <span className={styles.no} aria-hidden="true">{t(meta.no)}</span>
         <h2 id={`${id}-title`} className={styles.h2}>{t(meta.title)}</h2>
         <p className={styles.marginNote}>{t(meta.margin)}</p>
+        <ChapterArt id={id} />
       </div>
       <div className={styles.body}>{children}</div>
     </section>

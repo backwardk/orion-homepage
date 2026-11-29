@@ -110,6 +110,9 @@
 @media (min-width: 960px) { .h2 { margin-top: 14px; } }
 .marginNote { grid-column: 1 / -1; margin-top: 10px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); max-width: 30em; }
 @media (min-width: 960px) { .marginNote { padding-top: 12px; border-top: 1px solid var(--hair); } }
+.chArt { grid-column: 1 / -1; width: 150px; margin-top: 18px; }
+.chArt img { display: block; width: 100%; height: auto; }
+@media (min-width: 960px) { .chArt { width: 100%; max-width: 220px; margin-top: 28px; } }
 .body { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 
 .h3 { font-family: var(--serif); font-weight: 700; font-size: 20px; margin-top: 28px; }
