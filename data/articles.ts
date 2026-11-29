@@ -45,12 +45,12 @@ export const articles: Article[] = [
       { zh: "验收", en: "Verification" }
     ],
     summary: {
-      zh: "代码大部分是 AI 写的。我真正做的，是把模糊的麻烦拆成规则、边界和验收标准。",
-      en: "AI wrote most of the code. My job was turning vague problems into rules, boundaries and acceptance criteria."
+      zh: "代码大多出自 AI 之手。真正的功课，是先学会管理一个项目——否则只是在向 AI 许愿。",
+      en: "AI wrote most of the code. The real homework was learning to manage a project first; otherwise you're just making wishes at AI."
     },
     readingTime: {
-      zh: "5 分钟阅读",
-      en: "5 min read"
+      zh: "6 分钟阅读",
+      en: "6 min read"
     }
   }
 ];

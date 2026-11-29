@@ -40,9 +40,13 @@ AI 很会把规矩翻译成代码，却不会替你决定规矩。规矩一含�
 
 小步走的好处在于：哪一步踩空了，总知道该退回哪里。
 
-### 最后
+### 最后，也是最大的感想
 
-做这些工具，教会了我一件事：把一团模糊的麻烦，拆成清楚的规矩、边界与验收的标准。
+想让 AI 帮你把一件事做成，得先把整个项目的流程管理学一遍：需求怎么拆，边界怎么定，怎样验收，如何迭代——各个方向，都要懂一些。
+
+不然就像无头苍蝇，东撞一头，西撞一头。把 AI 当成许愿池，往里扔一句“帮我做个……”，是绝对行不通的；换回来的，只会是大量的重复劳动与返工。
+
+回头看前面那四件事——立规矩、划边界、请人挑刺、小步慢走——说到底，都是项目管理。AI 能替我写代码，却替不了我把一件事想清楚。
 
 这件事，大概比会写代码更难，也更有用。
 
@@ -88,8 +92,12 @@ The video launcher went from 0.13 all the way to 0.16.10. Each version did only 
 
 The gift of small steps: whenever one misses its footing, you always know where to step back to.
 
-### Finally
+### Finally, and above all
 
-Building these tools taught me one thing: how to take a vague, tangled annoyance and break it into clear rules, boundaries and standards for acceptance.
+If you want AI to help you get something built, you first have to learn how to manage the whole project: how to break down requirements, where to draw boundaries, how to verify, how to iterate. You need to know a little about every direction.
+
+Otherwise you're a fly without a head, bumping into one wall and then another. Treating AI as a wishing well, tossing in "make me a..." and hoping, simply does not work; what comes back is endless repetition and rework.
+
+Looking back, the four lessons above (setting rules, drawing boundaries, inviting critique, taking small steps) all come down to project management. AI can write the code for me, but it can't think the thing through for me.
 
 That is probably harder than writing code, and more useful.
