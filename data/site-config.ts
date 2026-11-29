@@ -7,9 +7,9 @@ export const siteConfig = {
   githubUrl: "https://github.com/backwardk",
   instagramUrl: "",
   siteUrl: "https://backwardk.github.io/orion-homepage",
-  ogImage: "/og-image.svg",
+  ogImage: "og-image.png",
   description: {
-    zh: "你好，我是蒋荞宇。喜欢游戏和动画，记录游玩感想、喜欢的片段和日常，也期待认识聊得来的玩伴。",
-    en: "Hi, I'm Orion Jiang. I enjoy games and anime, keep personal notes, and hope to meet people to share stories and discoveries with."
+    zh: "蒋荞宇的个人主页：在职、备考研究生。认真玩游戏、看动画，也和 AI 一起做小工具。",
+    en: "Orion Jiang's homepage: working full-time and preparing for grad school. Plays games and watches anime with care, and builds small tools with AI."
   }
 } as const;

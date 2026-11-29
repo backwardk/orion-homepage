@@ -51,7 +51,7 @@ export function TopBar({ prefix = "" }: { prefix?: string }) {
           <span>{language === "zh" ? "蒋荞宇" : "Orion Jiang"}</span>
         </Link>
         <nav className={styles.nav} aria-label={language === "zh" ? "主导航" : "Main"}>
-          {sectionOrder.map((id) => <a key={id} href={`${prefix}#${id}`}>{t(a.nav[id])}</a>)}
+          {sectionOrder.map((id) => <a key={id} href={`${prefix ? basePath + prefix : ""}#${id}`}>{t(a.nav[id])}</a>)}
         </nav>
         <Toggles />
       </div>

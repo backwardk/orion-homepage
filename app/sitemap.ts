@@ -23,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1
     },
     {
+      url: `${siteConfig.siteUrl}/map/`,
+      lastModified: "2026-11-29",
+      changeFrequency: "yearly" as const,
+      priority: 0.5
+    },
+    {
       url: `${siteConfig.siteUrl}/games/`,
       lastModified: gamesLastModified,
       changeFrequency: "monthly" as const,

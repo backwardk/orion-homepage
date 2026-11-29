@@ -105,7 +105,7 @@ types/
 public/
   games/covers/
   side-b/
-  og-image.svg
+  og-image.png
 ```
 
 ## 本地运行

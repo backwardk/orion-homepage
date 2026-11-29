@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.englishName}`
   },
   description: siteConfig.description.zh,
-  keywords: ["蒋荞宇", "Orion Jiang", "Personal Homepage", "Digital Garden", "Next.js", "个人主页"],
+  keywords: ["蒋荞宇", "Orion Jiang", "个人主页", "游戏", "动画", "AI 工具", "考研"],
   authors: [{ name: siteConfig.copyrightName, url: siteConfig.githubUrl }],
   creator: siteConfig.copyrightName,
   alternates: {
