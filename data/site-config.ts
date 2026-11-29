@@ -4,7 +4,7 @@ export const siteConfig = {
   displayName: "蒋荞宇 | Orion Jiang",
   copyrightName: "Qiaoyu Jiang",
   email: "978132296@qq.com",
-  gmail: "jiangqiaoyu50@gmail.com",
+  gmail: "orionjiang50@gmail.com",
   githubUrl: "https://github.com/backwardk",
   instagramUrl: "",
   siteUrl: "https://backwardk.github.io/orion-homepage",
