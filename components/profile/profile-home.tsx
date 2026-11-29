@@ -1,18 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Check, Copy, Gamepad2, Github, Mail } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/language-provider";
-import { LanguageToggle } from "@/components/language-toggle";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { gameCartridges } from "@/data/game-cartridges";
-import { steamProfileUrl } from "@/data/games";
+import { steamGames, steamProfileUrl } from "@/data/games";
 import { siteConfig } from "@/data/site-config";
 import { articles } from "@/data/articles";
+import { chronicleCopy } from "@/data/chronicle";
+import { mapCopy as m, neighbours, tileById, tiles, type Tile } from "@/data/map";
 import {
-  fill,
   gameName,
   hourSegments,
   matchTags,
@@ -22,563 +21,612 @@ import {
   saveFile,
   threadMatrix,
   threads,
-  versusShare,
-  type ThreadId
+  versusShare
 } from "@/data/profile";
 import styles from "@/components/profile/profile-home.module.css";
+import type { LocalizedText } from "@/types/content";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const coverFor = (appId: number) => gameCartridges.find((game) => game.appId === appId)?.coverImage;
+const STORAGE_KEY = "orion-fog-map-v1";
+const START = "home";
+
+/* ---------- 六边形几何 ---------- */
+const R = 50;
+const W = Math.sqrt(3) * R;
+const PAD = 6;
+const COLS = Math.max(...tiles.map((tile) => tile.col)) + 1;
+const ROWS = Math.max(...tiles.map((tile) => tile.row)) + 1;
+const VIEW_W = W * (COLS + 0.5) + PAD * 2;
+const VIEW_H = R * 2 + R * 1.5 * (ROWS - 1) + PAD * 2;
+
+function centre(tile: Tile) {
+  return { x: PAD + W * (tile.col + 0.5 * (tile.row % 2)) + W / 2, y: PAD + R + R * 1.5 * tile.row };
+}
+
+function hexPoints(tile: Tile, scale = 1) {
+  const { x, y } = centre(tile);
+  return Array.from({ length: 6 }, (_, k) => {
+    const angle = (Math.PI / 180) * (60 * k - 90);
+    return `${(x + R * scale * Math.cos(angle)).toFixed(2)},${(y + R * scale * Math.sin(angle)).toFixed(2)}`;
+  }).join(" ");
+}
+
+/* ---------- 工具 ---------- */
+const fmt = (template: string, values: Record<string, string | number>) =>
+  Object.entries(values).reduce((text, [key, value]) => text.split(`{${key}}`).join(String(value)), template);
+
+const zhDigits = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+function zhNumber(n: number) {
+  if (n < 10) return zhDigits[n];
+  const tens = Math.floor(n / 10);
+  return `${tens === 1 ? "" : zhDigits[tens]}十${zhDigits[n % 10]}`;
+}
+
+const coverFor = (appId?: number) => gameCartridges.find((game) => game.appId === appId)?.coverImage;
+const steamFor = (appId?: number) => steamGames.find((game) => game.appId === appId);
+
+const kindLabel: Record<Tile["kind"], LocalizedText> = {
+  home: { zh: "起点", en: "Origin" },
+  stat: { zh: "数据", en: "Data" },
+  thread: { zh: "线索", en: "Thread" },
+  game: { zh: "存档", en: "Save" },
+  versus: { zh: "对抗", en: "Versus" },
+  world: { zh: "地标", en: "Landmark" },
+  fog: { zh: "空地", en: "Empty" },
+  contact: { zh: "驿站", en: "Waystation" },
+  key: { zh: "发现", en: "Finding" }
+};
+
+/** 「展开全图」时按广度优先的顺序补齐，「开」放最后。 */
+function bfsOrder(from: string[]): string[] {
+  const seen = new Set(from);
+  const queue = [...from];
+  const out: string[] = [];
+  while (queue.length) {
+    const tile = tileById[queue.shift()!];
+    for (const next of neighbours(tile)) {
+      if (!seen.has(next.id)) {
+        seen.add(next.id);
+        queue.push(next.id);
+        out.push(next.id);
+      }
+    }
+  }
+  return [...out.filter((id) => id !== "synthesis"), ...out.filter((id) => id === "synthesis")];
+}
+
+/* ======================================================================= */
 
 export function ProfileHome() {
-  const { t } = useLanguage();
-  useReveal();
+  const { t, language } = useLanguage();
+  const [order, setOrder] = useState<string[]>([START]);
+  const [skipped, setSkipped] = useState(false);
+  const [status, setStatus] = useState("");
+  const [focus, setFocus] = useState(START);
+  const [hover, setHover] = useState<string | null>(null);
+  const loaded = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+      if (saved && Array.isArray(saved.order) && saved.order[0] === START && saved.order.every((id: string) => tileById[id])) {
+        setOrder(saved.order);
+        setSkipped(Boolean(saved.skipped));
+        setFocus(saved.order[saved.order.length - 1]);
+      }
+    } catch {
+      /* 存储不可用时从起点开始 */
+    }
+    loaded.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!loaded.current) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ order, skipped }));
+    } catch {
+      /* 忽略 */
+    }
+  }, [order, skipped]);
+
+  const revealed = useMemo(() => new Set(order), [order]);
+  const edge = useMemo(() => {
+    const set = new Set<string>();
+    order.forEach((id) => neighbours(tileById[id]).forEach((n) => !revealed.has(n.id) && set.add(n.id)));
+    return set;
+  }, [order, revealed]);
+  const isLocked = useCallback((tile: Tile) => Boolean(tile.requires?.some((id) => !revealed.has(id))), [revealed]);
+
+  const complete = order.length === tiles.length;
+  const era = [...m.eras].reverse().find((item) => order.length >= item.min)!;
+
+  const scrollToEntry = (id: string) => {
+    requestAnimationFrame(() => document.getElementById(`entry-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
+  const activate = (tile: Tile) => {
+    if (revealed.has(tile.id)) {
+      setFocus(tile.id);
+      scrollToEntry(tile.id);
+      return;
+    }
+    if (!edge.has(tile.id)) {
+      setStatus(t(m.notAdjacent));
+      return;
+    }
+    if (isLocked(tile)) {
+      setStatus(t(m.locked));
+      return;
+    }
+    const next = [...order, tile.id];
+    setOrder(next);
+    setFocus(tile.id);
+    setStatus(fmt(t(m.revealed), { n: next.length, t: t(tile.title) }));
+    scrollToEntry(tile.id);
+  };
+
+  const revealAll = () => {
+    setOrder([...order, ...bfsOrder(order)]);
+    setSkipped(true);
+    setFocus("synthesis");
+    setStatus("");
+    scrollToEntry("done");
+  };
+
+  const reset = () => {
+    setOrder([START]);
+    setSkipped(false);
+    setFocus(START);
+    setStatus("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const onKey = (event: KeyboardEvent, tile: Tile) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      activate(tile);
+    }
+  };
+
+  const turnLabel = (n: number) => (language === "zh" ? `第${zhNumber(n)}回` : `T·${String(n).padStart(2, "0")}`);
 
   return (
     <div className={styles.page}>
-      <a className={styles.skip} href="#main">{t(c.skip)}</a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Paradox />
-        <Threads />
-        <Wish />
-        <Ethic />
-        <Slots />
-        <Match />
+      <a className={styles.skip} href="#chronicle">{t(c.skip)}</a>
+
+      <div className={styles.mapCol}>
+        <header className={styles.top}>
+          <Link href="/" className={styles.brand}>
+            <span className={styles.seal} aria-hidden="true">荞</span>
+            <span className={styles.brandName}>蒋荞宇<em>Orion Jiang</em></span>
+          </Link>
+          <Toggles />
+        </header>
+
+        <p className={styles.ledger}>
+          <span>{fmt(t(m.turn), { n: order.length })}</span>
+          <span>{t(m.explored)} {order.length}/{tiles.length}</span>
+          <span className={styles.era}>{t(era.label)}</span>
+        </p>
+
+        <div className={styles.mapFrame}>
+          <svg className={styles.map} viewBox={`0 0 ${VIEW_W.toFixed(1)} ${VIEW_H.toFixed(1)}`} role="group" aria-label={language === "zh" ? "迷雾地图" : "Fog map"}>
+            <defs>
+              {tiles.filter((tile) => tile.kind === "game").map((tile) => (
+                <clipPath key={tile.id} id={`clip-${tile.id}`}><polygon points={hexPoints(tile, 0.95)} /></clipPath>
+              ))}
+              <filter id="cloud" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.011 0.02" numOctaves="4" seed="11" />
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.9 0 0 0 -0.55" result="alpha" />
+                <feFlood className={styles.cloudFlood} />
+                <feComposite in2="alpha" operator="in" />
+              </filter>
+              <mask id="fog-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}>
+                <rect width={VIEW_W} height={VIEW_H} fill="black" />
+                {tiles.map((tile) => (
+                  <polygon
+                    key={tile.id}
+                    points={hexPoints(tile, 1.05)}
+                    fill="white"
+                    className={styles.maskHex}
+                    style={{ opacity: revealed.has(tile.id) ? 0 : hover === tile.id && edge.has(tile.id) ? 0.5 : 1 }}
+                  />
+                ))}
+              </mask>
+            </defs>
+
+            {/* 地貌 */}
+            {tiles.map((tile) => {
+              const { x, y } = centre(tile);
+              const cover = coverFor(tile.appId);
+              const labelled = (tile.kind === "versus" || tile.kind === "world") && Boolean(tile.appId);
+              return (
+                <g key={tile.id} className={`${styles.tile} ${styles[`k_${tile.kind}`] ?? ""}`} aria-hidden="true">
+                  <polygon points={hexPoints(tile, 0.95)} className={styles.hexFill} />
+                  {tile.kind === "game" && cover ? (
+                    <image href={`${basePath}${cover}`} x={x - W / 2} y={y - R} width={W} height={R * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#clip-${tile.id})`} className={styles.coverImg} />
+                  ) : (
+                    <>
+                      <text x={x} y={y + (labelled ? 5 : 13)} className={styles.glyph}>{tile.glyph}</text>
+                      {labelled && <text x={x} y={y + 27} className={styles.tinyLabel}>{t(gameName(tile.appId ?? 0))}</text>}
+                    </>
+                  )}
+                </g>
+              );
+            })}
+
+            {/* 迷雾 */}
+            <g mask="url(#fog-mask)">
+              <rect width={VIEW_W} height={VIEW_H} className={styles.fogBase} />
+              <g className={styles.fogDrift}>
+                <rect x={-VIEW_W * 0.3} y={-20} width={VIEW_W * 1.6} height={VIEW_H + 40} filter="url(#cloud)" />
+              </g>
+            </g>
+
+            {/* 交互层 */}
+            {tiles.map((tile) => {
+              const isRevealed = revealed.has(tile.id);
+              const isEdge = edge.has(tile.id);
+              const locked = isEdge && isLocked(tile);
+              const label = isRevealed ? t(tile.title) : isEdge ? `${t(m.edgeLabel)}${locked ? " (locked)" : ""}` : t(m.fogLabel);
+              return (
+                <polygon
+                  key={tile.id}
+                  points={hexPoints(tile, 0.95)}
+                  role="button"
+                  tabIndex={isRevealed || isEdge ? 0 : -1}
+                  aria-label={label}
+                  aria-disabled={!isRevealed && !isEdge}
+                  className={[
+                    styles.hit,
+                    isRevealed ? styles.hitOpen : "",
+                    isEdge ? styles.hitEdge : "",
+                    locked ? styles.hitLocked : "",
+                    focus === tile.id ? styles.hitFocus : ""
+                  ].join(" ")}
+                  onClick={() => activate(tile)}
+                  onKeyDown={(event) => onKey(event, tile)}
+                  onMouseEnter={() => setHover(tile.id)}
+                  onMouseLeave={() => setHover(null)}
+                >
+                  <title>{label}</title>
+                </polygon>
+              );
+            })}
+          </svg>
+        </div>
+
+        <p className={styles.status} role="status">{status || t(m.hint)}</p>
+        <div className={styles.mapActions}>
+          {!complete && <button type="button" onClick={revealAll}>{t(m.revealAll)}</button>}
+          {order.length > 1 && <button type="button" onClick={reset}>{t(m.reset)}</button>}
+          <a href={`mailto:${siteConfig.email}`} className={styles.quickMail}>{siteConfig.email}</a>
+        </div>
+      </div>
+
+      <main id="chronicle" className={styles.chron}>
+        <header className={styles.chronHead}>
+          <h1>{t(m.chronicle)}</h1>
+          <p>{t(m.chronicleNote)}</p>
+        </header>
+
+        <ol className={styles.entries}>
+          {complete && (
+            <li id="entry-done" className={`${styles.entry} ${styles.doneEntry}`}>
+              <span className={styles.gutter}>{language === "zh" ? "终" : "END"}</span>
+              <div className={styles.entryMain}>
+                <p className={styles.doneText}>{fmt(t(skipped ? m.done.skipped : m.done.walked), { n: order.length })}</p>
+              </div>
+            </li>
+          )}
+          {[...order].reverse().map((id) => {
+            const tile = tileById[id];
+            const turn = order.indexOf(id) + 1;
+            return (
+              <li key={id} id={`entry-${id}`} className={`${styles.entry} ${focus === id ? styles.entryFocus : ""} ${styles[`e_${tile.kind}`] ?? ""}`}>
+                <span className={styles.gutter}>{turnLabel(turn)}</span>
+                <div className={styles.entryMain}>
+                  <header className={styles.entryHead}>
+                    <span className={styles.entryGlyph} aria-hidden="true">{tile.glyph || "存"}</span>
+                    <span>
+                      <span className={styles.entryKind}>{t(kindLabel[tile.kind])}</span>
+                      <h2>{t(tile.title)}</h2>
+                    </span>
+                  </header>
+                  <EntryBody tile={tile} />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <footer className={styles.footer}>
+          <p>{t(c.footer.line)}</p>
+          <p>{t(m.older)}：<Link href="/games/">Games</Link> · <Link href="/anime/">Anime</Link> · <Link href="/side-b/">Side B</Link></p>
+          <p>© {new Date().getFullYear()} {siteConfig.copyrightName}</p>
+        </footer>
       </main>
-      <Footer />
     </div>
   );
 }
 
-/* ---------------- shared ---------------- */
+/* ---------- 语言 / 昼夜 ---------- */
 
-function useReveal() {
-  useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (!("IntersectionObserver" in window)) {
-      nodes.forEach((node) => node.setAttribute("data-shown", ""));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-shown", "");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px" }
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-}
-
-function Kicker({ children }: { children: string }) {
-  return <p className={styles.kicker}>{children}</p>;
-}
-
-function useCountUp(target: number, duration = 1600) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setValue(target);
-      return;
-    }
-    let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      setValue(target * (1 - Math.pow(1 - progress, 4)));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target, duration]);
-  return value;
-}
-
-/* ---------------- header ---------------- */
-
-function Header() {
-  const { t, language } = useLanguage();
+function Toggles() {
+  const { language, toggleLanguage, t } = useLanguage();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const dark = mounted && resolvedTheme === "dark";
   return (
-    <header className={styles.header}>
-      <div className={styles.headerInner}>
-        <Link href="/" className={styles.brand} aria-label="Orion Jiang">
-          <span className={styles.seal} aria-hidden="true">荞</span>
-          <span className={styles.brandText}>
-            <strong>{language === "zh" ? "蒋荞宇" : "Orion Jiang"}</strong>
-            <small>SAVE FILE ANALYSIS</small>
-          </span>
-        </Link>
-        <nav className={styles.nav} aria-label="Sections">
-          <a href="#paradox">{t(c.nav.paradox)}</a>
-          <a href="#threads">{t(c.nav.threads)}</a>
-          <a href="#slots">{t(c.nav.slots)}</a>
-          <a href="#contact">{t(c.nav.match)}</a>
-        </nav>
-        <div className={styles.controls}>
-          <LanguageToggle />
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
+    <div className={styles.toggles}>
+      <button type="button" onClick={toggleLanguage} aria-label={language === "zh" ? "Switch to English" : "切换到中文"}>
+        <span className={language === "zh" ? styles.on : ""}>中</span>/<span className={language === "en" ? styles.on : ""}>EN</span>
+      </button>
+      <button type="button" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={t(m.theme)}>
+        <span className={!dark ? styles.on : ""}>{t(m.day)}</span>/<span className={dark ? styles.on : ""}>{t(m.night)}</span>
+      </button>
+    </div>
   );
 }
 
-/* ---------------- hero ---------------- */
+/* ---------- 编年史正文 ---------- */
 
-function Hero() {
-  const { t, language } = useLanguage();
-  const hours = useCountUp(saveFile.totalHours);
-  const locale = language === "zh" ? "zh-CN" : "en-US";
-
+function Paras({ id, values = {} }: { id: string; values?: Record<string, string | number> }) {
+  const { t } = useLanguage();
+  const copy = chronicleCopy[id];
+  if (!copy) return null;
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.wrap}>
-        <p className={styles.fileTag}><span className={styles.blink} aria-hidden="true" />{t(c.hero.file)}</p>
-        <div className={styles.heroGrid}>
-          <div>
-            <p className={styles.heroKicker}>{t(c.hero.kicker)}</p>
-            <h1 id="hero-title" className={styles.heroName}>
-              <span lang="zh-CN">蒋荞宇</span>
-              <span className={styles.heroLatin}>Orion Jiang</span>
-            </h1>
-            <p className={styles.lede}>{t(c.hero.lede)}</p>
-            <a href="#paradox" className={styles.begin}>{t(c.hero.start)}<ArrowDown size={16} aria-hidden="true" /></a>
+    <>
+      {copy.lead && <p className={styles.lead}>{fmt(t(copy.lead), values)}</p>}
+      {copy.body?.map((paragraph, index) => <p key={index} className={styles.para}>{fmt(t(paragraph), values)}</p>)}
+    </>
+  );
+}
+
+function EntryBody({ tile }: { tile: Tile }) {
+  const { t, language } = useLanguage();
+
+  switch (tile.id) {
+    case "home":
+      return (
+        <>
+          <p className={styles.bigName}><span lang="zh-CN">蒋荞宇</span><em>Orion Jiang</em></p>
+          <Paras id="home" />
+        </>
+      );
+    case "hours":
+      return (
+        <>
+          <p className={styles.figure}>{saveFile.totalHours.toLocaleString(language === "zh" ? "zh-CN" : "en-US", { minimumFractionDigits: 1 })}<small>h</small></p>
+          <Paras id="hours" values={{ days: saveFile.days.toFixed(0), owned: saveFile.owned, played: saveFile.played }} />
+        </>
+      );
+    case "unplayed":
+      return (
+        <>
+          <OwnedGrid />
+          <Paras id="unplayed" values={{ n: saveFile.unplayed }} />
+        </>
+      );
+    case "paradox":
+      return <Paradox />;
+    case "freedom":
+    case "weight":
+    case "system":
+    case "jianghu":
+      return <ThreadEntry id={tile.id} />;
+    case "synthesis":
+      return <Synthesis />;
+    case "wish":
+      return <Wish />;
+    case "lines":
+      return (
+        <>
+          <div className={`${styles.lines} ${language === "zh" ? styles.vertical : ""}`}>
+            {c.ethic.lines.map((line, index) => (
+              <figure key={index}><blockquote>{t(line.text)}</blockquote><figcaption>{t(line.source)}</figcaption></figure>
+            ))}
           </div>
+          <Paras id="lines" />
+        </>
+      );
+    case "note": {
+      const note = articles.find((article) => article.slug === "single-player-games");
+      return note ? (
+        <Link href={`/garden/${note.slug}/`} className={styles.noteLink}>
+          <strong>{t(note.title)}</strong>
+          <span>{t(note.summary)}</span>
+          <em>{t(note.readingTime)} →</em>
+        </Link>
+      ) : null;
+    }
+    case "anime":
+      return (
+        <>
+          <svg className={styles.blank} viewBox="0 0 300 70" aria-hidden="true"><path d="M8 52 C60 8, 90 66, 140 30 S230 4, 292 40" /></svg>
+          <Paras id="anime" />
+        </>
+      );
+    case "contact":
+      return <Contact />;
+    default:
+      break;
+  }
 
-          <aside className={styles.saveCard} aria-label="Steam">
-            <div className={styles.saveTop}>
-              <span>STEAM / 76561199180646180</span>
-              <span>●REC</span>
-            </div>
-            <p className={styles.hours} aria-label={`${saveFile.totalHours} ${t(c.hero.hoursLabel)}`}>
-              <span aria-hidden="true">{hours.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
-              <small>{t(c.hero.hoursLabel)}</small>
-            </p>
-            <p className={styles.hoursCaption}>{t(c.hero.hoursCaption)} · {fill(t(c.hero.days), saveFile.days.toFixed(0))}</p>
-            <dl className={styles.saveStats}>
-              <div><dt>{t(c.hero.owned)}</dt><dd>{saveFile.owned}</dd></div>
-              <div><dt>{t(c.hero.played)}</dt><dd>{saveFile.played}</dd></div>
-              <div><dt>{t(c.hero.rate)}</dt><dd>{Math.round(saveFile.playRate * 100)}%</dd></div>
-            </dl>
-            <div className={styles.rateBar} aria-hidden="true"><span style={{ width: `${saveFile.playRate * 100}%` }} /></div>
-            <p className={styles.saveFoot}>{fill(t(c.hero.unplayed), saveFile.unplayed)}</p>
-          </aside>
+  if (tile.kind === "game") {
+    const game = gameCartridges.find((item) => item.appId === tile.appId)!;
+    return (
+      <div className={styles.save}>
+        <Image src={`${basePath}${game.coverImage}`} alt="" width={180} height={270} className={styles.saveCover} />
+        <div>
+          <p className={styles.saveMeta}>{t(game.genre)} · {game.playtimeHours} h</p>
+          <blockquote className={styles.memory}>{t(game.memory)}</blockquote>
+          <p className={styles.saveTraits}>{game.features.map(t).join(" / ")}</p>
         </div>
       </div>
-    </section>
-  );
+    );
+  }
+
+  if (tile.kind === "versus" || tile.kind === "world") {
+    const entry = steamFor(tile.appId);
+    const total = hourSegments.reduce((sum, segment) => sum + segment.hours, 0);
+    const top2 = Math.round(((hourSegments[0].hours + hourSegments[1].hours) / total) * 100);
+    return (
+      <>
+        {entry && <p className={`${styles.figure} ${tile.kind === "versus" ? styles.figureSteel : ""}`}>{entry.playtimeHours.toLocaleString()}<small>h</small></p>}
+        {chronicleCopy[tile.id] ? <Paras id={tile.id} values={{ n: top2 }} /> : entry?.detail && <p className={styles.para}>{t(entry.detail)}</p>}
+      </>
+    );
+  }
+
+  return <Paras id={tile.id} />;
 }
 
-/* ---------------- finding 1: paradox ---------------- */
+function OwnedGrid() {
+  return (
+    <div className={styles.owned} aria-hidden="true">
+      {Array.from({ length: saveFile.owned }, (_, index) => <i key={index} className={index < saveFile.played ? styles.ownedPlayed : ""} />)}
+    </div>
+  );
+}
 
 function Paradox() {
   const { t, language } = useLanguage();
-  const [active, setActive] = useState<number | null>(null);
-  const total = hourSegments.reduce((sum, s) => sum + s.hours, 0);
-  const activeSegment = hourSegments.find((s) => s.appId === active);
-  const activeMemory = gameCartridges.find((g) => g.appId === active);
-  const readout = activeSegment
-    ? `${t(activeSegment.name)} · ${activeSegment.hours.toFixed(1)} h · ${((activeSegment.hours / total) * 100).toFixed(1)}%`
-    : activeMemory
-      ? `${t(gameName(activeMemory.appId))} · ${t(activeMemory.genre)}`
-      : " ";
-
+  const total = hourSegments.reduce((sum, segment) => sum + segment.hours, 0);
   return (
-    <section id="paradox" className={styles.section} aria-labelledby="paradox-title">
-      <div className={styles.wrap}>
-        <Kicker>{t(c.paradox.kicker)}</Kicker>
-        <h2 id="paradox-title" className={styles.h2} data-reveal>{t(c.paradox.title)}</h2>
-
-        <div className={styles.paradoxStats} data-reveal>
-          <p><strong className={styles.versusText}>{Math.round(versusShare * 100)}%</strong><span>{t(c.paradox.stat1)}</span></p>
-          <p><strong className={styles.soloText}>{memoriesAboutVersus} / {memoriesWritten}</strong><span>{t(c.paradox.stat2)}</span></p>
-        </div>
-
-        <div className={styles.bars} data-reveal onMouseLeave={() => setActive(null)}>
-          <div className={styles.barRow}>
-            <div className={styles.barLabel}><strong>{t(c.paradox.timeLabel)}</strong><span>{t(c.paradox.timeNote)}</span></div>
-            <div className={styles.bar} role="list">
-              {hourSegments.map((segment, index) => {
-                const share = segment.hours / total;
-                return (
-                  <button
-                    key={segment.appId}
-                    type="button"
-                    role="listitem"
-                    className={`${styles.segment} ${segment.kind === "versus" ? styles.segVersus : styles.segSolo} ${active === segment.appId ? styles.segActive : ""}`}
-                    style={{ flexGrow: segment.hours, ["--i" as string]: index }}
-                    onMouseEnter={() => setActive(segment.appId)}
-                    onFocus={() => setActive(segment.appId)}
-                    onClick={() => setActive(segment.appId)}
-                    aria-label={`${t(segment.name)} ${segment.hours} h`}
-                  >
-                    {share > 0.09 && <span>{t(segment.name)}</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          <div className={styles.barRow}>
-            <div className={styles.barLabel}><strong>{t(c.paradox.memoryLabel)}</strong><span>{t(c.paradox.memoryNote)}</span></div>
-            <div className={styles.bar} role="list">
-              {gameCartridges.map((game, index) => (
-                <button
-                  key={game.id}
-                  type="button"
-                  role="listitem"
-                  className={`${styles.segment} ${styles.segSolo} ${active === game.appId ? styles.segActive : ""}`}
-                  style={{ flexGrow: 1, ["--i" as string]: index }}
-                  onMouseEnter={() => setActive(game.appId)}
-                  onFocus={() => setActive(game.appId)}
-                  onClick={() => setActive(game.appId)}
-                  aria-label={t(gameName(game.appId))}
-                >
-                  <span>{t(gameName(game.appId))}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className={styles.legend}>
-            <span><i className={styles.segVersus} />{t(c.paradox.versus)}</span>
-            <span><i className={styles.segSolo} />{t(c.paradox.solo)}</span>
-            <output className={styles.readout} aria-live="polite">{readout}</output>
-          </div>
-        </div>
-
-        <div className={styles.reading} data-reveal>
-          {c.paradox.reading[language].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
+    <>
+      <p className={styles.lead}>{t(c.paradox.title)}</p>
+      <div className={styles.duel}>
+        <p><b className={styles.steel}>{Math.round(versusShare * 100)}%</b>{t(c.paradox.stat1)}</p>
+        <p><b className={styles.red}>{memoriesAboutVersus}/{memoriesWritten}</b>{t(c.paradox.stat2)}</p>
       </div>
-    </section>
-  );
-}
-
-/* ---------------- finding 2: threads ---------------- */
-
-function Threads() {
-  const { t } = useLanguage();
-  const [active, setActive] = useState<ThreadId>("freedom");
-  const thread = threads.find((item) => item.id === active)!;
-
-  return (
-    <section id="threads" className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="threads-title">
-      <div className={styles.wrap}>
-        <Kicker>{t(c.threads.kicker)}</Kicker>
-        <h2 id="threads-title" className={styles.h2} data-reveal>{t(c.threads.title)}</h2>
-        <p className={styles.sectionBody}>{t(c.threads.body)}</p>
-
-        <div className={styles.threadTabs} role="tablist" aria-label={t(c.threads.kicker)}>
-          {threads.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={item.id === active}
-              aria-controls="thread-panel"
-              className={styles.threadTab}
-              onClick={() => setActive(item.id)}
-            >
-              <span className={styles.threadIndex}>{item.index}</span>
-              {t(item.name)}
-            </button>
+      <figure className={styles.strips}>
+        <figcaption>{t(c.paradox.timeLabel)}</figcaption>
+        <div className={styles.strip}>
+          {hourSegments.map((segment) => (
+            <span key={segment.appId} className={segment.kind === "versus" ? styles.sSteel : styles.sRed} style={{ flexGrow: segment.hours }} title={`${t(segment.name)} · ${segment.hours} h`}>
+              {segment.hours / total > 0.12 ? t(segment.name) : ""}
+            </span>
           ))}
         </div>
-
-        <div className={styles.threadGrid}>
-          <div className={styles.matrixWrap}>
-            <table className={styles.matrix}>
-              <thead>
-                <tr>
-                  <th scope="col">{t(c.threads.game)}</th>
-                  {threads.map((item) => (
-                    <th key={item.id} scope="col" className={item.id === active ? styles.colActive : ""}>
-                      <span className={styles.threadIndex}>{item.index}</span>
-                      <span className={styles.colName}>{t(item.short)}</span>
-                    </th>
-                  ))}
-                  <th scope="col" className={styles.hoursCol}>{t(c.threads.hours)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {threadMatrix.map((row) => (
-                  <tr key={row.appId} className={row.marks[active] > 0 ? styles.rowLit : styles.rowDim}>
-                    <th scope="row">{t(gameName(row.appId))}</th>
-                    {threads.map((item) => {
-                      const mark = row.marks[item.id];
-                      return (
-                        <td key={item.id} className={item.id === active ? styles.colActive : ""}>
-                          <span className={`${styles.dot} ${mark === 2 ? styles.dotStrong : mark === 1 ? styles.dotWeak : styles.dotNone}`} aria-label={mark === 2 ? t(c.threads.legendStrong) : mark === 1 ? t(c.threads.legendWeak) : "—"} />
-                        </td>
-                      );
-                    })}
-                    <td className={styles.hoursCol}>{row.hours.toFixed(0)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={styles.matrixLegend}>
-              <span><i className={`${styles.dot} ${styles.dotStrong}`} />{t(c.threads.legendStrong)}</span>
-              <span><i className={`${styles.dot} ${styles.dotWeak}`} />{t(c.threads.legendWeak)}</span>
-            </p>
-          </div>
-
-          <div id="thread-panel" role="tabpanel" className={styles.threadPanel} key={active}>
-            <p className={styles.panelIndex}>{thread.index}</p>
-            <h3>{t(thread.name)}</h3>
-            <p className={styles.panelReading}>{t(thread.reading)}</p>
-            <p className={styles.miniLabel}>{t(c.threads.evidence)}</p>
-            <ul className={styles.evidence}>
-              {thread.evidence.map((item) => (
-                <li key={item.appId}>
-                  <q>{t(item.quote)}</q>
-                  <span>— {t(gameName(item.appId))}{item.inferred ? ` · ${t(c.threads.inferred)}` : ""}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <figcaption>{t(c.paradox.memoryLabel)}</figcaption>
+        <div className={styles.strip}>
+          {gameCartridges.map((game) => <span key={game.id} className={styles.sRed} style={{ flexGrow: 1 }} title={t(gameName(game.appId))} />)}
         </div>
-
-        <div className={styles.synthesis} data-reveal>
-          <p className={styles.miniLabel}>{t(c.threads.conclusionLabel)}</p>
-          <p className={styles.synthesisLine}>{t(c.threads.conclusion)}</p>
-          <p>{t(c.threads.conclusionBody)}</p>
-        </div>
-      </div>
-    </section>
+      </figure>
+      {c.paradox.reading[language].map((paragraph) => <p key={paragraph} className={styles.para}>{paragraph}</p>)}
+    </>
   );
 }
 
-/* ---------------- finding 3: wish ---------------- */
+function ThreadEntry({ id }: { id: string }) {
+  const { t } = useLanguage();
+  const thread = threads.find((item) => item.id === id)!;
+  return (
+    <>
+      <p className={styles.lead}>{t(thread.reading)}</p>
+      <ul className={styles.evidence}>
+        {thread.evidence.map((item) => (
+          <li key={item.appId}>
+            <q>{t(item.quote)}</q>
+            <span>{t(gameName(item.appId))}{item.inferred ? ` · ${t(c.threads.inferred)}` : ""}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Synthesis() {
+  const { t } = useLanguage();
+  return (
+    <>
+      <Paras id="synthesis" />
+      <div className={styles.matrixWrap}>
+        <table className={styles.matrix}>
+          <thead>
+            <tr><td />{threads.map((thread) => <th key={thread.id} scope="col">{t(thread.short)}</th>)}</tr>
+          </thead>
+          <tbody>
+            {threadMatrix.map((row) => (
+              <tr key={row.appId}>
+                <th scope="row">{t(gameName(row.appId))}</th>
+                {threads.map((thread) => {
+                  const mark = row.marks[thread.id];
+                  return <td key={thread.id}><i className={mark === 2 ? styles.dot2 : mark === 1 ? styles.dot1 : styles.dot0} /></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
 
 function Wish() {
   const { t } = useLanguage();
-  const eastern = [1468810, 1859910, 2277560];
-  const easternHours = eastern.reduce((sum, appId) => sum + (threadMatrix.find((row) => row.appId === appId)?.hours ?? 0), 0);
-
+  const eastern = [1468810, 1859910, 2277560].reduce((sum, appId) => sum + (threadMatrix.find((row) => row.appId === appId)?.hours ?? 0), 0);
   return (
-    <section className={`${styles.section} ${styles.wish}`} aria-labelledby="wish-title">
-      <div className={styles.wrap}>
-        <Kicker>{t(c.wish.kicker)}</Kicker>
-        <div className={styles.wishGrid}>
-          <div data-reveal>
-            <h2 id="wish-title" className={styles.wishTitle}>{t(c.wish.title)}</h2>
-            <p className={styles.sectionBody}>{t(c.wish.body)}</p>
-            <p className={styles.wishHours}><strong>{easternHours.toFixed(1)}</strong><span>{t(c.wish.hoursLabel)}</span></p>
-          </div>
-          <div className={styles.equation} data-reveal>
-            {c.wish.parts.map((part, index) => {
-              const cover = coverFor(part.appId);
-              return (
-                <div key={part.appId} className={styles.term}>
-                  {index > 0 && <span className={styles.op} aria-hidden="true">+</span>}
-                  <div className={styles.termCard}>
-                    {cover && <Image src={`${basePath}${cover}`} alt="" width={120} height={180} className={styles.termCover} />}
-                    <p><strong>{t(gameName(part.appId))}</strong><span>{t(part.trait)}</span></p>
-                  </div>
-                </div>
-              );
-            })}
-            <div className={styles.term}>
-              <span className={styles.op} aria-hidden="true">=</span>
-              <div className={`${styles.termCard} ${styles.unknown}`}>
-                <span className={styles.question} aria-hidden="true">?</span>
-                <p><strong>{t(c.wish.unknown)}</strong></p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <>
+      <div className={styles.equation}>
+        {c.wish.parts.map((part, index) => {
+          const cover = coverFor(part.appId);
+          return (
+            <span key={part.appId} className={styles.term}>
+              {index > 0 && <b className={styles.op} aria-hidden="true">+</b>}
+              {cover && <Image src={`${basePath}${cover}`} alt="" width={90} height={135} />}
+              <small>{t(gameName(part.appId))}</small>
+              <em>{t(part.trait)}</em>
+            </span>
+          );
+        })}
+        <span className={styles.term}>
+          <b className={styles.op} aria-hidden="true">=</b>
+          <span className={styles.unknown} aria-hidden="true">?</span>
+          <small>{t(c.wish.unknown)}</small>
+        </span>
       </div>
-    </section>
+      <Paras id="wish" values={{ n: eastern.toFixed(1) }} />
+    </>
   );
 }
 
-/* ---------------- finding 4: ethic ---------------- */
-
-function Ethic() {
-  const { t, language } = useLanguage();
-  return (
-    <section className={styles.section} aria-labelledby="ethic-title">
-      <div className={styles.wrap}>
-        <Kicker>{t(c.ethic.kicker)}</Kicker>
-        <h2 id="ethic-title" className={styles.h2} data-reveal>{t(c.ethic.title)}</h2>
-        <div className={`${styles.lines} ${language === "zh" ? styles.vertical : ""}`} data-reveal>
-          {c.ethic.lines.map((line, index) => (
-            <figure key={index} className={styles.line}>
-              <blockquote>{t(line.text)}</blockquote>
-              <figcaption>{t(line.source)}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className={styles.ethicReading} data-reveal>{t(c.ethic.reading)}</p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- appendix: slots ---------------- */
-
-function Slots() {
-  const { t, language } = useLanguage();
-  const note = articles.find((article) => article.slug === "single-player-games");
-
-  return (
-    <section id="slots" className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="slots-title">
-      <div className={styles.wrap}>
-        <Kicker>{t(c.slots.kicker)}</Kicker>
-        <h2 id="slots-title" className={styles.h2} data-reveal>{t(c.slots.title)}</h2>
-        <p className={styles.sectionBody}>{t(c.slots.body)}</p>
-        <div className={styles.slots}>
-          {gameCartridges.map((game, index) => (
-            <details key={game.id} className={styles.slot}>
-              <summary>
-                <Image src={`${basePath}${game.coverImage}`} alt="" width={240} height={360} className={styles.slotCover} />
-                <span className={styles.slotMeta}>
-                  <span className={styles.slotNo}>SLOT {String(index + 1).padStart(2, "0")}</span>
-                  <strong>{t(gameName(game.appId))}</strong>
-                  <span>{t(game.genre)} · {game.playtimeHours} {t(c.slots.hours)}</span>
-                  <span className={styles.slotAction}>
-                    <span className={styles.whenClosed}>{t(c.slots.open)}</span>
-                    <span className={styles.whenOpen}>{t(c.slots.close)}</span>
-                  </span>
-                </span>
-              </summary>
-              <p className={styles.slotMemory} lang={language === "zh" ? "zh-CN" : "en"}>{t(game.memory)}</p>
-            </details>
-          ))}
-        </div>
-
-        <div id="garden" className={styles.notesRow}>
-          {note && (
-            <Link href={`/garden/${note.slug}/`} className={styles.noteLink}>
-              <span className={styles.miniLabel}>{t(c.slots.noteKicker)} · {t(note.readingTime)}</span>
-              <strong>{t(note.title)}</strong>
-              <span>{t(note.summary)}</span>
-              <ArrowUpRight size={20} aria-hidden="true" className={styles.noteArrow} />
-            </Link>
-          )}
-          <p className={styles.animeNote}>{t(c.slots.anime)}</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- match ---------------- */
-
-function Match() {
+function Contact() {
   const { t } = useLanguage();
-  const [picked, setPicked] = useState<string[]>([]);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  const result = useMemo(() => {
-    const chosen = matchTags.filter((tag) => picked.includes(tag.id));
-    if (chosen.length === 0) return null;
-    const weightSum = chosen.reduce((sum, tag) => sum + tag.weight, 0);
-    const average = weightSum / (chosen.length * 3);
-    const breadth = Math.min(1, weightSum / 9);
-    const score = Math.round((average * 0.65 + breadth * 0.35) * 100);
-    const best = [...chosen].sort((a, b) => b.weight - a.weight)[0];
-    const verdict = [...c.match.verdicts].reverse().find((item) => score >= item.min)!;
-    return { score, best, verdict };
-  }, [picked]);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const toggle = (id: string) => setPicked((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
-
-  async function copyEmail() {
+  const [copy, setCopy] = useState<"" | "ok" | "fail">("");
+  const openers = matchTags.filter((tag) => tag.weight >= 2);
+  const doCopy = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
-      setCopyState("copied");
+      setCopy("ok");
     } catch {
-      setCopyState("failed");
+      setCopy("fail");
     }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopyState("idle"), 3000);
-  }
-
-  const mailto = result
-    ? `mailto:${siteConfig.email}?subject=${encodeURIComponent(t(c.match.subject) + t(result.best.label))}&body=${encodeURIComponent(t(result.best.opener))}`
-    : `mailto:${siteConfig.email}`;
-
+    setTimeout(() => setCopy(""), 2500);
+  };
   return (
-    <section id="contact" className={`${styles.section} ${styles.match}`} aria-labelledby="match-title">
-      <div className={styles.wrap}>
-        <Kicker>{t(c.match.kicker)}</Kicker>
-        <h2 id="match-title" className={styles.h2} data-reveal>{t(c.match.title)}</h2>
-        <p className={styles.sectionBody}>{t(c.match.body)}</p>
-
-        <div className={styles.matchGrid}>
-          <div>
-            <p className={styles.miniLabel}>{t(c.match.pick)}</p>
-            <div className={styles.chips}>
-              {matchTags.map((tag) => (
-                <button key={tag.id} type="button" aria-pressed={picked.includes(tag.id)} className={styles.chip} onClick={() => toggle(tag.id)}>
-                  {picked.includes(tag.id) && <Check size={14} aria-hidden="true" />}
-                  {t(tag.label)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.resultCard} aria-live="polite">
-            <div className={styles.meter}>
-              <span className={styles.miniLabel}>{t(c.match.score)}</span>
-              <strong>{result ? result.score : "--"}<small>%</small></strong>
-              <div className={styles.meterBar} aria-hidden="true"><span style={{ width: `${result?.score ?? 0}%` }} /></div>
-            </div>
-            {result ? (
-              <>
-                <p className={styles.verdict}>{t(result.verdict.text)}</p>
-                <p className={styles.miniLabel}>{t(c.match.opener)}</p>
-                <p className={styles.opener}>「{t(result.best.opener)}」</p>
-              </>
-            ) : (
-              <p className={styles.verdict}>{t(c.match.empty)}</p>
-            )}
-            <a href={mailto} className={styles.primary}><Mail size={18} aria-hidden="true" />{t(c.match.send)}<ArrowUpRight size={16} aria-hidden="true" /></a>
-          </div>
-        </div>
-
-        <div className={styles.contactRow}>
-          <div className={styles.email}>
-            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-            <button type="button" onClick={copyEmail} aria-label={t(c.match.copy)} title={t(c.match.copy)}>
-              {copyState === "copied" ? <Check size={16} /> : <Copy size={16} />}
-            </button>
-            <span role="status" className={styles.copyStatus}>{copyState === "copied" ? t(c.match.copied) : copyState === "failed" ? t(c.match.copyFailed) : ""}</span>
-          </div>
-          <a href={steamProfileUrl} target="_blank" rel="noreferrer" className={styles.secondary}><Gamepad2 size={17} aria-hidden="true" />{t(c.match.steam)}</a>
-          <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className={styles.secondary}><Github size={17} aria-hidden="true" />{t(c.match.github)}</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- footer ---------------- */
-
-function Footer() {
-  const { t } = useLanguage();
-  return (
-    <footer className={styles.footer}>
-      <div className={styles.wrap}>
-        <p>{t(c.footer.line)}</p>
-        <p>
-          {t(c.footer.archive)}
-          <Link href="/games/">Games</Link> · <Link href="/anime/">Anime</Link> · <Link href="/side-b/">Side B</Link>
-        </p>
-        <p>© {new Date().getFullYear()} {siteConfig.copyrightName}</p>
-      </div>
-    </footer>
+    <>
+      <Paras id="contact" />
+      <ol className={styles.openers}>
+        {openers.map((tag) => (
+          <li key={tag.id}>
+            <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(t(c.match.subject) + t(tag.label))}&body=${encodeURIComponent(t(tag.opener))}`}>
+              <span>{t(tag.label)}</span>
+              {t(tag.opener)}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p className={styles.addr}>
+        <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        <button type="button" onClick={doCopy}>{copy === "ok" ? t(c.match.copied) : copy === "fail" ? t(c.match.copyFailed) : t(c.match.copy)}</button>
+      </p>
+      <p className={styles.elsewhere}>
+        <a href={steamProfileUrl} target="_blank" rel="noreferrer">Steam ↗</a>
+        <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+      </p>
+    </>
   );
 }

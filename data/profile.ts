@@ -216,12 +216,12 @@ export const profileCopy = {
     reading: {
       zh: [
         "数据第一眼看上去和我的自我认知完全相反：我一直说自己喜欢「独自进入一个完整世界」，可 CS2 一款游戏的时长，就超过了所有单机加起来。",
-        "但我想这并不矛盾。对抗游戏是习惯，按下就开局，二十分钟一次完整的心跳，适合一天里零碎的时间；单机游戏是远行，需要整块的时间，回来时会带着东西。",
+        "但我想这并不矛盾。对抗游戏是习惯，按下就开局，一局一次完整的心跳，适合一天里零碎的时间；单机游戏是远行，需要整块的时间，回来时会带着东西。",
         "前者占据了我的时间，后者决定了我会记住什么。这也是为什么我说：时长只是痕迹，不是排名。"
       ],
       en: [
         "At first glance the data contradicts how I see myself. I keep saying I love 'entering a complete world alone', yet CS2 alone outweighs every single-player game combined.",
-        "But I don't think it's a contradiction. Versus games are a habit: queue, play, twenty minutes of heartbeat, perfect for the scattered gaps in a day. Single-player games are a journey: they need whole blocks of time, and you come back carrying something.",
+        "But I don't think it's a contradiction. Versus games are a habit: queue, play, one round of heartbeat at a time, perfect for the scattered gaps in a day. Single-player games are a journey: they need whole blocks of time, and you come back carrying something.",
         "One takes up my time; the other decides what I remember. That's why I say hours are traces, not a ranking."
       ]
     }
