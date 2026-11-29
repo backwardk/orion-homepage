@@ -94,7 +94,7 @@ export const gameCartridges: GameCartridge[] = [
     title: "缺氧",
     coverImage: "/games/covers/oxygen-not-included.jpg",
     genre: { zh: "基地经营", en: "Colony Simulation" },
-    playtimeHours: 98,
+    playtimeHours: 98.2,
     features: [{ zh: "系统联动", en: "Interlocking systems" }, { zh: "基地建设", en: "Base building" }, { zh: "持续优化", en: "Optimization" }],
     memory: {
       zh: "它是我接触基地建设与系统经营类游戏的入门之作，也是一部颇具代表性的作品。从最初的无从下手，到逐渐理解各项系统之间的联系，这一过程构成了它独特的乐趣。",
@@ -108,7 +108,7 @@ export const gameCartridges: GameCartridge[] = [
     title: "活侠传",
     coverImage: "/games/covers/legend-of-mortal.jpg",
     genre: { zh: "武侠角色扮演", en: "Wuxia RPG" },
-    playtimeHours: 148,
+    playtimeHours: 147.8,
     features: [{ zh: "细腻情感", en: "Subtle emotion" }, { zh: "武侠气韵", en: "Wuxia spirit" }, { zh: "命运选择", en: "Fateful choices" }],
     memory: {
       zh: "它拥有细腻的情感刻画，也保留了浓郁而纯粹的武侠气质。若要用一句话概括它带给我的感受，便是：“正邪存乎在我，名声留问诸君。”",

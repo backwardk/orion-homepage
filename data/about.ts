@@ -70,7 +70,7 @@ export const aboutCopy = {
     },
     hoursLabel: { zh: "时间去了哪里", en: "Where the hours went" },
     memoryLabel: { zh: "记忆留在哪里", en: "Where the memories stayed" },
-    total: { zh: "Steam 总时长（至少）", en: "Total Steam hours (at least)" },
+    total: { zh: "Steam 总时长", en: "Total Steam hours" },
     latest: {
       zh: "最近又回到了《活侠传》：148 小时，已经超过文明 6，成为我玩得最久的单机游戏。我在等的那个江湖，也许它离得最近。",
       en: "Lately I've gone back to Legend of Mortal: 148 hours, now past Civilization VI as my most-played single-player game. Of everything, it may be closest to the jianghu I'm waiting for."

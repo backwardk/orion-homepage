@@ -98,31 +98,30 @@ export const gamePreferences: GamePreference[] = [
 export const steamProfileUrl = "https://steamcommunity.com/profiles/76561199180646180/games/";
 
 /**
- * 2026-11-29 同步：Steam 已不向未登录访客公开完整游戏库，
- * 这里只更新了公开资料页能看到的部分（最近游玩的活侠传、CS2、塔科夫与新游戏）。
- * totalHours 在 6 月数据基础上加上这些增量，是「至少」的下限值。
+ * 2026-11-29 同步自 Steam 游戏库（本人登录后导出的页面）。
+ * totalHours 为全部条目合计，包含壁纸引擎、Lossless Scaling 两款工具软件（约 271 小时）。
  */
 export const steamStats = {
-  owned: 167,
-  played: 106,
-  totalHours: 4100.7,
-  top10Hours: 2891.6,
+  owned: 220,
+  played: 130,
+  totalHours: 4597.6,
+  top10Hours: 2937.6,
   recentTwoWeeksHours: 33.2,
   syncedAt: "2026-11-29",
-  totalIsLowerBound: true
+  totalIsLowerBound: false
 } as const;
 
 export const recentlyPlayed = [
-  { appId: 1859910, title: "活侠传", playtimeHours: 148, lastPlayed: "2026-11-28" },
-  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1157, lastPlayed: "2026-11-28" },
-  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235, lastPlayed: "2026-11-24" },
+  { appId: 1859910, title: "活侠传", playtimeHours: 147.8, lastPlayed: "2026-11-29" },
+  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1156.6, lastPlayed: "2026-11-28" },
+  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235.4, lastPlayed: "2026-11-24" },
   { appId: 0, title: "勇者小队全灭了。", playtimeHours: 6.6, lastPlayed: "2026-11-20" }
 ] as const;
 
 export const steamGames: SteamGameEntry[] = [
-  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1157, lastPlayed: "2026-11-28", coverImage: "/games/covers/counter-strike-2.jpg" },
-  { appId: 1172470, title: "Apex Legends", playtimeHours: 672.8, lastPlayed: "2026-06-11", coverImage: "/games/covers/apex-legends.jpg" },
-  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235, lastPlayed: "2026-11-24", coverImage: "/games/covers/escape-from-tarkov.jpg" },
+  { appId: 730, title: "Counter-Strike 2", playtimeHours: 1156.6, lastPlayed: "2026-11-28", coverImage: "/games/covers/counter-strike-2.jpg" },
+  { appId: 1172470, title: "Apex Legends", playtimeHours: 718.8, lastPlayed: "2026-10-24", coverImage: "/games/covers/apex-legends.jpg" },
+  { appId: 3932890, title: "Escape from Tarkov", playtimeHours: 235.4, lastPlayed: "2026-11-24", coverImage: "/games/covers/escape-from-tarkov.jpg" },
   {
     appId: 289070,
     title: "Sid Meier's Civilization VI",
@@ -135,8 +134,8 @@ export const steamGames: SteamGameEntry[] = [
   {
     appId: 1859910,
     title: "活侠传",
-    playtimeHours: 148,
-    lastPlayed: "2026-11-28",
+    playtimeHours: 147.8,
+    lastPlayed: "2026-11-29",
     coverImage: "/games/covers/legend-of-mortal.jpg",
     features: [{ zh: "武侠角色扮演", en: "Wuxia RPG" }, { zh: "细腻情感", en: "Subtle emotion" }, { zh: "命运选择", en: "Fateful choices" }],
     detail: { zh: "细腻的情感刻画，浓郁而纯粹的武侠气质。", en: "Delicate emotional portrayal and a rich, sincere wuxia spirit." }
@@ -163,7 +162,7 @@ export const steamGames: SteamGameEntry[] = [
   {
     appId: 457140,
     title: "缺氧",
-    playtimeHours: 98,
+    playtimeHours: 98.2,
     lastPlayed: "2026-06-16",
     coverImage: "/games/covers/oxygen-not-included.jpg",
     features: [{ zh: "殖民经营", en: "Colony sim" }, { zh: "系统联动", en: "Systems" }, { zh: "持续优化", en: "Optimization" }],
