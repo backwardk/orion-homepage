@@ -88,7 +88,7 @@ export const threads: Thread[] = [
     name: { zh: "被回应的自由", en: "Freedom that answers back" },
     short: { zh: "自由", en: "Freedom" },
     reading: {
-      zh: "我要的不是「地图很大」，而是「我想到的，世界接得住」。自由的价值在于回应，而不在于面积。",
+      zh: "我要的不是「地图很大」，而是「我想到的，世界接得住」。自由的分量在于应答，不在幅员。",
       en: "It's not about a big map. It's about a world that can catch whatever I come up with. Freedom matters because it answers back, not because it's large."
     },
     evidence: [
@@ -103,7 +103,7 @@ export const threads: Thread[] = [
     name: { zh: "困难换来的重量", en: "Weight earned through difficulty" },
     short: { zh: "重量", en: "Weight" },
     reading: {
-      zh: "我并不追求「难」本身。难度是一种计价方式：付出越多，抵达那一刻就越值钱。",
+      zh: "我并不嗜「难」本身。难度更像一种计价：行路越远、付出越深，抵达那一刻才越有分量。",
       en: "I don't chase difficulty for its own sake. Difficulty is a way of pricing things: the more it costs, the more the arrival is worth."
     },
     evidence: [
@@ -118,7 +118,7 @@ export const threads: Thread[] = [
     name: { zh: "从无从下手到看懂系统", en: "From lost to legible" },
     short: { zh: "系统", en: "Systems" },
     reading: {
-      zh: "最让我上瘾的瞬间，是一团乱麻突然连成一张网。我喜欢的不是答案，而是「终于看懂了」的那一下。",
+      zh: "最教我着迷的瞬间，是一团乱麻忽然连成一张网。我图的不是答案，而是「终于看懂了」的那一下通透。",
       en: "The moment I'm hooked on is when a tangle suddenly becomes a network. Not the answer itself, but the instant it all finally makes sense."
     },
     evidence: [
@@ -133,7 +133,7 @@ export const threads: Thread[] = [
     name: { zh: "江湖在我", en: "The code within" },
     short: { zh: "江湖", en: "Jianghu" },
     reading: {
-      zh: "武侠对我来说不只是题材，而是一套关于自我裁决的价值观：对错自己扛，名声随人说。",
+      zh: "武侠于我，不只是题材，更是一套关于自我裁决的处世尺度：对错自己扛，名声随人说。",
       en: "Wuxia, to me, is less a genre than a value system about judging yourself: own your right and wrong, and let others say what they will."
     },
     evidence: [

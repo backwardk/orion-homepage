@@ -16,11 +16,11 @@ export const aboutCopy = {
   hero: {
     role: { zh: "在职 · 备考研究生", en: "Working full-time · preparing for grad school" },
     intro: {
-      zh: "白天上班，晚上复习考研。剩下的时间，认真地玩游戏、看动画，也和 AI 一起把生活和工作里的麻烦做成小工具。",
+      zh: "白天上班，夜里复习考研。余下的光阴，认真玩游戏、看动画，也和 AI 一道，把生活与工作里的繁琐事折腾成顺手的小工具。",
       en: "Work by day, grad-school revision by night. In the time left over, I play games and watch anime with care, and build small tools with AI to fix what bothers me at work and at home."
     },
     trait: {
-      zh: "我习惯把喜欢的东西想清楚：为什么喜欢，它和我是什么关系。这个网站就是这样一份记录。",
+      zh: "我习惯把喜欢的事想透彻：何以动心，又与我有何牵连。这个小站，便是这样一本私人手账。",
       en: "I like to think the things I love through: why I love them, and what they say about me. This site is that record."
     },
     contents: { zh: "目录", en: "Contents" },
@@ -39,33 +39,33 @@ export const aboutCopy = {
     games: {
       no: { zh: "壹", en: "I" },
       title: { zh: "我怎么玩", en: "How I play" },
-      margin: { zh: "数据来自 Steam，感想是我自己写的。", en: "Data from Steam; the notes are my own." }
+      margin: { zh: "数据取自 Steam，感言由我执笔。", en: "Data from Steam; the notes are my own." }
     },
     anime: {
       no: { zh: "贰", en: "II" },
       title: { zh: "我在看的", en: "What I watch" },
-      margin: { zh: "看的类型很杂，2021 年至今的大部分热门番也都看过。书架上只摆了一部分。", en: "I watch widely and have seen most of the big shows since 2021. Only some are on the shelf." }
+      margin: { zh: "看得驳杂，2021 年以来的热门番多半看过。书架上只陈列了其中一角。", en: "I watch widely and have seen most of the big shows since 2021. Only some are on the shelf." }
     },
     works: {
       no: { zh: "叁", en: "III" },
       title: { zh: "我做过的东西", en: "Things I've made" },
-      margin: { zh: "我不是科班程序员。这些都是和 AI 协作完成的。", en: "I'm not a trained programmer. All of these were built together with AI." }
+      margin: { zh: "并非科班出身，写码亦非所长。这些物件，多是与 AI 携手搭出来的。", en: "I'm not a trained programmer. All of these were built together with AI." }
     },
     notes: {
       no: { zh: "肆", en: "IV" },
       title: { zh: "手记", en: "Notes" },
-      margin: { zh: "备考期间，更新会慢一些。", en: "Updates are slower while I study." }
+      margin: { zh: "备考期间，落笔会慢些。", en: "Updates are slower while I study." }
     },
     contact: {
       no: { zh: "伍", en: "V" },
       title: { zh: "来打个招呼", en: "Say hello" },
-      margin: { zh: "一起玩，或者正式联系，都欢迎。", en: "To play together, or to get in touch properly. Both welcome." }
+      margin: { zh: "约一局也好，正经商谈也罢，皆欢迎。", en: "To play together, or to get in touch properly. Both welcome." }
     }
   },
   games: {
-    insight: { zh: "时间给了对抗，记忆留给单机。", en: "My hours went to versus. My memories stayed with solo." },
+    insight: { zh: "时光予对抗，记忆留单机。", en: "My hours went to versus. My memories stayed with solo." },
     insightBody: {
-      zh: "Steam 时长前十里，{share}% 花在四款对抗射击上；可我写下感想的六款游戏，全是单机。对抗是习惯，一局一次心跳；单机是远行，回来时会带着东西。前者占了我的时间，后者决定了我会记住什么。",
+      zh: "Steam 时长前十里，{share}% 落在了四款对抗射击上；可我写下感想的六款游戏，全是单机。对抗多半是惯性，一局一次心跳；单机更像远行，归来时总带着些什么。前者占去我的钟点，后者决定我留下什么。",
       en: "{share}% of my top-ten Steam hours went to four shooters, yet every one of the six games I've written about is single-player. Versus is a habit, one heartbeat per round; solo is a journey you come back from carrying something. One takes my time; the other decides what I remember."
     },
     hoursLabel: { zh: "时间去了哪里", en: "Where the hours went" },
@@ -88,7 +88,7 @@ export const aboutCopy = {
   works: {
     role: { zh: "我做的部分", en: "My part" },
     roleBody: {
-      zh: "发现问题、定义规则和边界、拆需求、验收和反复修改。代码主要由 AI 写。",
+      zh: "发现问题、划定规则与边界、拆解需求、验收与反复打磨。代码主要由 AI 执笔。",
       en: "Spotting the problem, defining rules and boundaries, breaking down requirements, testing and iterating. AI wrote most of the code."
     },
     private: { zh: "内部使用 · 代码未公开", en: "Internal use · code not public" },
@@ -102,7 +102,7 @@ export const aboutCopy = {
     play: { zh: "一起玩", en: "Play together" },
     playBody: { zh: "最近常玩活侠传、CS2 和塔科夫，单机也随时可以聊。带一句开场白来：", en: "Mostly Legend of Mortal, CS2 and Tarkov lately, and always happy to talk single-player. Bring an opening line:" },
     formal: { zh: "正式联系", en: "Get in touch" },
-    formalBody: { zh: "求学、新的工作方向或合作，都欢迎发邮件。", en: "For study, new career directions or collaboration, please email." },
+    formalBody: { zh: "求学、新的工作方向或合作，都欢迎致信。", en: "For study, new career directions or collaboration, please email." },
     qq: { zh: "QQ 邮箱", en: "QQ Mail" },
     copy: { zh: "复制", en: "Copy" },
     copied: { zh: "已复制", en: "Copied" },
@@ -200,7 +200,7 @@ export const works: Work[] = [
     name: { zh: "值班日报与交接班平台", en: "Duty log & handover platform" },
     year: "2026 · V4",
     problem: {
-      zh: "一线值班团队每天要记录设备运行状态、处理异常、交接班，还要在早会上汇报。我想让这些事在一个地方完成。",
+      zh: "一线值班团队每天要记设备状态、处置异常、交接班，还要在早会上汇报。我想把这些事收进同一个地方。",
       en: "A frontline duty team logs equipment status, handles incidents, hands over shifts and reports at the morning meeting every day. I wanted all of it in one place."
     },
     points: [
@@ -216,7 +216,7 @@ export const works: Work[] = [
     name: { zh: "工程缺陷闭环台账", en: "Deficiency closure ledger" },
     year: "2026",
     problem: {
-      zh: "工程项目里的缺陷项要在业主、承包商和工程师之间来回流转，很容易漏项、断档。",
+      zh: "工程项目里的缺陷项要在业主、承包商与工程师之间来回流转，稍不留神便会漏项、断档。",
       en: "On construction projects, deficiencies bounce between owner, contractors and engineers, and items easily slip through."
     },
     points: [
@@ -233,7 +233,7 @@ export const works: Work[] = [
     name: { zh: "QuickShelf 视频收藏启动台", en: "QuickShelf video launcher" },
     year: "2026",
     problem: {
-      zh: "想把散落在电脑各处的视频收藏起来、分好类，再一键交给自己常用的播放器。",
+      zh: "想把散落在电脑各处的视频归拢起来、分好门类，再一键交到顺手的播放器里。",
       en: "I wanted to collect the videos scattered around my PC, sort them, and send them to my usual player in one click."
     },
     points: [

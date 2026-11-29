@@ -69,7 +69,7 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 108.7,
     features: [{ zh: "高度自由", en: "Open-ended" }, { zh: "分支叙事", en: "Branching story" }, { zh: "创意解法", en: "Creative solutions" }],
     memory: {
-      zh: "它最珍贵的，是一种近乎无边的自由：你心里起了什么念头，世界大多接得住。合上游戏时我常想，若有一日，江湖也能这样回应一个人的奇思，该有多好。",
+      zh: "它最珍贵的，是一种近乎无边的自由：你心里起了什么念头，世界大多接得住。合上游戏时我常想，若有一日，江湖也能这般应答一个人的奇思，该有多好。",
       en: "Its rarest gift is a freedom with almost no edges: whatever notion crosses your mind, the world can usually catch it. Closing the game, I often think how good it would be if a jianghu could one day answer a wanderer's fancies the same way."
     },
     accent: "coral"
@@ -83,7 +83,7 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 74.3,
     features: [{ zh: "自由探索", en: "Exploration" }, { zh: "环境叙事", en: "Worldbuilding" }, { zh: "难度挑战", en: "Challenge" }],
     memory: {
-      zh: "交界地从不解释自己，只把遗迹、敌人和长路摆在你面前。一次次倒下，又一次次起身；正因为难，每一处新发现、每一次突破，才都有了分量。这样的旅程，正合我意。",
+      zh: "交界地从不替自己辩解，只把遗迹、敌人与长路摊在眼前。一次次倒下，又一次次撑起；正因为难，每一处新发现、每一次破局，才都有了沉甸甸的分量。这样的旅程，正合我意。",
       en: "The Lands Between never explain themselves; they simply set ruins, enemies and long roads before you. You fall and rise, and fall and rise again, and because it is hard, every discovery and every breakthrough carries weight. A journey like that is exactly to my taste."
     },
     accent: "yellow"
@@ -97,7 +97,7 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 98.2,
     features: [{ zh: "系统联动", en: "Interlocking systems" }, { zh: "基地建设", en: "Base building" }, { zh: "持续优化", en: "Optimization" }],
     memory: {
-      zh: "它领我走进了基地经营的门。起初满屏都是看不懂的管线与气体，后来一根根理清，忽然发现它们早已连成一张网——那一刻的豁然开朗，就是它全部的魅力。",
+      zh: "它领我跨进了基地经营的门槛。起初满屏都是读不透的管线与气体，后来一根根理清，忽然发现它们早已织成一张网——那一刻的豁然开朗，便是它全部的迷人之处。",
       en: "It led me through the door of base-building. At first the screen was a tangle of pipes and gases I couldn't read; then, one line at a time, I traced them until I saw they had long since formed a web. That sudden clearing of the fog is its whole charm."
     },
     accent: "teal"
@@ -139,7 +139,7 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 144.9,
     features: [{ zh: "文明经营", en: "Empire building" }, { zh: "长期规划", en: "Long planning" }, { zh: "多线发展", en: "Many paths" }],
     memory: {
-      zh: "文明系列是我在策略游戏里的白月光。领我入门的是《文明 5》，而《文明 6》接过了那盏灯：一回合一回合地筹划，看一座城长成一个时代，然后对自己说——再来一回合。",
+      zh: "文明系列是我在策略游戏里的白月光。领我入门的是《文明 5》，而《文明 6》接过了那盏灯：一回合一回合地排兵布阵，看一座城长成一个时代，然后对自己说——再来一回合。",
       en: "The Civilization series is the first love of my strategy-gaming life. Civilization V led me in; Civilization VI carried the lamp on: planning turn by turn, watching one city grow into an age, then telling myself, just one more turn."
     },
     accent: "yellow"
