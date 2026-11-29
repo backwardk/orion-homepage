@@ -2,47 +2,47 @@
 
 ## 和 AI 一起做工具：我学到的四件事
 
-我不是科班出身，也不会说自己“会编程”。这一年里做的几个工具——一个值班日报平台、一个缺陷闭环台账、一个本地视频收藏启动台——代码大部分是 AI 写的。
+我不是科班出身，也不敢说自己“会编程”。这一年里亲手立起来的几样小工具——一个值班日报平台、一个缺陷闭环台账、一个本地视频收藏启动台——一行行代码，大多出自 AI 之手。
 
-但它们都在真实场景里被用着。回头看，我真正做的事情，几乎都和写代码无关。
+可它们都在真实的日子里被用着。回头看，我真正做的那些事，几乎都与写代码无关。
 
-### 一、先把规则写清楚
+### 一、先把规矩立清楚
 
-做值班日报平台时，最花时间的不是界面，而是那些看起来很小的规则：
+做值班日报平台时，最费心思的不是界面，而是那些看上去微不足道的规矩：
 
-- **未填写不等于 0。** 空值就是空值，图表断线显示，统计里算作“未填写”。
-- **值班日以白班开始为准。** 零点到早上八点，属于上一个值班日的夜班。
-- **口径没确认，就只记录、不推算。** 我专门列了一份“待确认事项”，系统在这些地方只如实记录，并在界面上标出“待确认”。
+- **未填写，不等于 0。** 空着就是空着；图表在那里断开，统计里记作“未填写”。
+- **值班日，从白班开始算起。** 零点到早上八点，仍属于前一个值班日的夜班。
+- **口径未定，只记录，不推算。** 我专门列了一份“待确认事项”，系统在这些地方只如实落笔，并在界面上标出“待确认”。
 
-AI 很擅长把规则变成代码，但它不会替你决定规则。规则含糊，它就会自信地写出一个错的版本。
+AI 很会把规矩翻译成代码，却不会替你决定规矩。规矩一含糊，它便会信心十足地写出一个错的版本。
 
-### 二、先划边界：什么绝对不能做
+### 二、先划好边界：什么绝不能做
 
-每个工具我都先写下“不能做”的事：
+每做一样工具，我都先写下它“不能做”的事：
 
-- 视频收藏工具从收藏里移除视频，**永远不删除原文件**；资料库读取失败时进入只读模式，优先从备份恢复，而不是用空数据覆盖。
-- 缺陷台账里，AI 只能作为只读辅助，**不能自动修改、复查或结案**。
-- 日报的历史记录默认只读，修改需要授权、填写原因，并留下审计记录。
+- 视频收藏工具从收藏里移除视频，**永远不碰原文件**；资料库读不出来时，宁可退成只读、先从备份里找回，也不拿一份空数据去覆盖。
+- 缺陷台账里，AI 只能在一旁只读辅助，**不能自作主张地修改、复查或结案**。
+- 日报的旧记录默认只读；要改，须经授权、写明缘由，并留下审计的痕迹。
 
-边界写清楚以后，很多“聪明的”功能反而不需要了。
+边界划清以后，许多看似“聪明”的功能，反倒不必要了。
 
-### 三、让另一个 AI 来审
+### 三、请另一个 AI 来挑刺
 
-日报平台准备上线前，我让 AI 以只读方式做了一次独立代码审查。它找出了两个会阻断上线的问题：离线草稿恢复后，可能在用户确认前就自动提交本机的值；冲突对话框点“取消”，会默认采用“我的版本”。
+日报平台上线之前，我请 AI 以只读的身份做了一次独立的代码审查。它挑出了两处足以拦住上线的问题：离线草稿恢复之后，可能在用户点头之前就把本机的数据提交出去；冲突对话框一点“取消”，竟会默认采用“我的版本”。
 
-这两个问题在演示里完全看不出来。修完一共七项发现之后，又做了一轮复审和验收测试。
+这两处毛病，在演示里一丝也看不出来。七项问题逐一修完，又做了一轮复审，再走了一遍验收。
 
-我从中学到的是：**界面好看不等于可靠。**做出来只是一半，另一半是证明它没有问题。
+我由此记住一件事：**好看，不等于可靠。**做出来只是一半，另一半是证明它站得住。
 
-### 四、小步走，每一步都能撤回
+### 四、小步慢走，每一步都能回头
 
-视频收藏工具从 0.13 一路改到 0.16.10，每个版本只做几件事，每次都写更新记录。撤销最多保留 20 步，所有整理操作都能撤回。
+视频收藏工具从 0.13 一路改到 0.16.10，每个版本只做几件事，每一次都留下更新记录。撤销最多能退回 20 步，每一次整理都可以反悔。
 
-小步走的好处是：哪一步出了问题，都知道该往回退到哪里。
+小步走的好处在于：哪一步踩空了，总知道该退回哪里。
 
 ### 最后
 
-做这些工具，让我学会了一件事：把一个模糊的麻烦，拆成清楚的规则、边界和验收标准。
+做这些工具，教会了我一件事：把一团模糊的麻烦，拆成清楚的规矩、边界与验收的标准。
 
 这件事，大概比会写代码更难，也更有用。
 
@@ -50,46 +50,46 @@ AI 很擅长把规则变成代码，但它不会替你决定规则。规则含�
 
 ## Building Tools with AI: Four Things I Learned
 
-I didn't study computer science, and I wouldn't say I "can code". Over the past year I've built a few tools: a duty-log platform, a deficiency-tracking ledger and a local video launcher. AI wrote most of the code.
+I didn't study computer science, and I wouldn't dare say I "can code". Over the past year I've raised a few small tools of my own: a duty-log platform, a deficiency-tracking ledger and a local video launcher. Most of their code, line by line, came from AI.
 
-But they are all used for real. Looking back, almost everything I actually did had little to do with writing code.
+Yet each of them is used in real, ordinary days. Looking back, almost everything I actually did had little to do with writing code.
 
-### 1. Write the rules down first
+### 1. Set the rules down first
 
-What took the longest on the duty-log platform wasn't the interface. It was rules that look small:
+On the duty-log platform, what took the most care wasn't the interface but rules that look almost too small to matter:
 
-- **Blank is not zero.** An empty value stays empty; charts break the line and stats count it as "not filled".
-- **A duty day starts with the day shift.** Midnight to 8 a.m. belongs to the previous duty day's night shift.
-- **If a definition isn't confirmed, record but don't infer.** I kept a list of open questions, and in those places the system only records what it's given and flags it as "to confirm".
+- **Blank is not zero.** Empty stays empty; the chart breaks there, and the stats count it as "not filled".
+- **A duty day begins with the day shift.** Midnight to 8 a.m. still belongs to the previous day's night shift.
+- **If a definition isn't settled, record but don't infer.** I kept a list of open questions; in those places the system only writes down what it's given, and marks it "to confirm".
 
-AI is good at turning rules into code, but it won't decide the rules for you. Give it vague rules and it will confidently write the wrong version.
+AI is good at translating rules into code, but it won't decide the rules for you. Leave them vague, and it will confidently write the wrong version.
 
 ### 2. Draw the boundaries: what must never happen
 
-For each tool I first wrote down what it must not do:
+For every tool, I first wrote down what it must not do:
 
-- Removing a video from the collection **never deletes the file**. If the library fails to load, the app goes read-only and restores from backup rather than overwriting with empty data.
-- In the deficiency ledger, AI may only assist read-only. It **can't edit, review or close items** on its own.
-- Past duty logs are read-only by default. Editing needs authorisation and a reason, and leaves an audit trail.
+- Removing a video from the collection **never touches the file itself**. If the library can't be read, the app would rather fall back to read-only and restore from backup than overwrite anything with empty data.
+- In the deficiency ledger, AI may only assist from the side, read-only. It **can't take it upon itself to edit, review or close items**.
+- Past duty logs are read-only by default. Changing one needs authorisation and a stated reason, and leaves an audit trail.
 
-Once the boundaries were clear, many "clever" features turned out to be unnecessary.
+Once the boundaries were drawn, many "clever" features turned out to be unnecessary.
 
-### 3. Have another AI review it
+### 3. Ask another AI to find fault
 
-Before the duty-log platform went live, I had AI run an independent, read-only code review. It found two launch-blocking problems: after restoring an offline draft, local values could be submitted before the user confirmed; and cancelling the conflict dialog silently chose "my version".
+Before the duty-log platform went live, I asked AI to run an independent, read-only code review. It caught two problems serious enough to block the launch: after an offline draft was restored, local data could be submitted before the user agreed; and pressing "cancel" on the conflict dialog quietly chose "my version".
 
-Neither was visible in a demo. After fixing all seven findings, there was a second review and an acceptance test.
+Neither flaw showed up in any demo. After all seven findings were fixed one by one, there was a second review, then an acceptance run.
 
-The lesson: **a good-looking interface isn't the same as a reliable one.** Building it is half the work; proving it works is the other half.
+What I took from it: **looking good is not the same as being reliable.** Building it is only half the work; the other half is proving it holds.
 
 ### 4. Small steps, each one reversible
 
-The video launcher went from 0.13 to 0.16.10. Each version did only a few things, and each got a changelog entry. Undo keeps up to 20 steps, and every organising action can be reversed.
+The video launcher went from 0.13 all the way to 0.16.10. Each version did only a few things, and each left a changelog entry behind. Undo reaches back up to 20 steps, so every bit of tidying can be taken back.
 
-Small steps mean that when something breaks, you know exactly where to step back to.
+The gift of small steps: whenever one misses its footing, you always know where to step back to.
 
 ### Finally
 
-Building these tools taught me one thing: how to take a vague annoyance and break it into clear rules, boundaries and acceptance criteria.
+Building these tools taught me one thing: how to take a vague, tangled annoyance and break it into clear rules, boundaries and standards for acceptance.
 
 That is probably harder than writing code, and more useful.
