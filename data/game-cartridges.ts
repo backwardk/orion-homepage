@@ -111,8 +111,8 @@ export const gameCartridges: GameCartridge[] = [
     playtimeHours: 147.8,
     features: [{ zh: "细腻情感", en: "Subtle emotion" }, { zh: "武侠气韵", en: "Wuxia spirit" }, { zh: "命运选择", en: "Fateful choices" }],
     memory: {
-      zh: "情意写得细，侠气养得足。江湖不在刀剑多少，而在一个人如何自处——正如那句：「正邪存乎在我，名声留问诸君。」",
-      en: "Its feelings are drawn with a fine brush, its chivalry steeped deep. A jianghu is measured not by how many blades it holds but by how one carries oneself, as the line goes: 'Right and wrong reside within me; reputation is left for others to judge.'"
+      zh: "情深意切，侠气贯肠。江湖不止刀光剑影，而在人生自若——正如那句：「正邪存乎在我，名声留问诸君。」",
+      en: "Deep in feeling, chivalrous to the core. A jianghu is more than flashing blades; it lies in living at ease with oneself, as the line goes: 'Right and wrong reside within me; reputation is left for others to judge.'"
     },
     accent: "coral"
   },

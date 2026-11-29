@@ -19,7 +19,7 @@ export const articles: Article[] = [
       { zh: "沉浸", en: "Immersion" }
     ],
     summary: {
-      zh: "不是评测，也不是攻略，只是记录那些让我记很久的游戏时刻。",
+      zh: "不是评测，也不是攻略，只是收好那些让我停下脚步、记了很久的时刻。",
       en: "Not a review or a guide, just notes on the game moments that stay with me."
     },
     readingTime: {
