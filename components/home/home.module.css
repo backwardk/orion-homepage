@@ -65,7 +65,19 @@
 .intro { margin-top: 32px; font-family: var(--serif); font-size: clamp(18px, 2.2vw, 21px); line-height: 1.85; max-width: 30em; }
 .trait { margin-top: 16px; font-size: 15.5px; line-height: 1.9; color: var(--ink-2); max-width: 34em; }
 
-.contents { align-self: end; border-top: 1.5px solid var(--ink); padding-top: 14px; }
+.side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+@media (min-width: 960px) { .side { margin-top: -40px; } }
+.desk { margin: 0; }
+.desk img {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%);
+}
+.deskLight { mix-blend-mode: multiply; }
+.deskDark { display: none !important; }
+:global(.dark) .deskLight { display: none !important; }
+:global(.dark) .deskDark { display: block !important; }
+.contents { align-self: stretch; border-top: 1.5px solid var(--ink); padding-top: 14px; }
 .contentsLabel { font-family: var(--serif); font-size: 13px; letter-spacing: 0.4em; color: var(--ink-2); }
 .contents ol { margin-top: 8px; }
 .contents li a { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--hair); }

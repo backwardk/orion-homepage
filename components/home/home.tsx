@@ -90,6 +90,21 @@ function Hero() {
         <p className={styles.trait}>{t(a.hero.trait)}</p>
       </div>
 
+      <div className={styles.side}>
+      <figure className={styles.desk}>
+        {(["light", "dark"] as const).map((mode) => (
+          <Image
+            key={mode}
+            className={mode === "light" ? styles.deskLight : styles.deskDark}
+            src={`${basePath}/art/${mode === "light" ? "desk" : "desk-dark"}.webp`}
+            alt={mode === "light" ? (language === "zh" ? "钢笔插画：深夜的书桌，台灯照着一摞复习书，旁边是游戏手柄、摊开的笔记本和一杯茶" : "Ink illustration: a desk at night, a lamp over a stack of study books, a game controller, an open notebook and a cup of tea") : ""}
+            width={1536}
+            height={1024}
+            priority={mode === "light"}
+            sizes="(min-width: 960px) 460px, 100vw"
+          />
+        ))}
+      </figure>
       <nav className={styles.contents} aria-label={t(a.hero.contents)}>
         <p className={styles.contentsLabel}>{t(a.hero.contents)}</p>
         <ol>
@@ -106,6 +121,7 @@ function Hero() {
         </ol>
         <Link href="/map/" className={styles.egg}>{t(a.hero.egg)} →</Link>
       </nav>
+      </div>
 
       <div className={styles.now}>
         <p className={styles.nowLabel}>{t(a.now.label)}</p>
