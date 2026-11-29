@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/format-date";
 import { renderMarkdown } from "@/lib/markdown";
 import home from "@/components/home/home.module.css";
 import styles from "@/components/home/article.module.css";
+import { Seal } from "@/components/seal";
 
 /** 正文开头若重复了文章标题（## 标题），去掉它，避免标题出现两次。 */
 function withoutLeadingTitle(markdown: string, title: string) {
@@ -35,7 +36,7 @@ export function ArticlePageContent({ article }: { article: ArticleWithContent })
         </header>
         <div className={styles.prose}>{renderMarkdown(withoutLeadingTitle(article.content[language], t(article.title)))}</div>
         <footer className={styles.end}>
-          <span className={styles.seal} aria-hidden="true">荞</span>
+          <Seal size={26} className={styles.seal} />
           <span>{siteConfig.name} · {formatDate(article.publishedAt, language)}</span>
         </footer>
       </article></main>

@@ -13,6 +13,7 @@ import { gameName, hourSegments, matchTags, threads, versusShare } from "@/data/
 import { siteConfig } from "@/data/site-config";
 import { formatDate } from "@/lib/format-date";
 import styles from "@/components/home/home.module.css";
+import { Seal } from "@/components/seal";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const fmt = (text: string, values: Record<string, string | number>) =>
@@ -47,7 +48,7 @@ export function TopBar({ prefix = "" }: { prefix?: string }) {
     <header className={styles.top}>
       <div className={styles.topInner}>
         <Link href="/" className={styles.brand}>
-          <span className={styles.seal} aria-hidden="true">荞</span>
+          <Seal size={30} className={styles.seal} />
           <span>{language === "zh" ? "蒋荞宇" : "Orion Jiang"}</span>
         </Link>
         <nav className={styles.nav} aria-label={language === "zh" ? "主导航" : "Main"}>

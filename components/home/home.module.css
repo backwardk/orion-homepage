@@ -48,7 +48,7 @@
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hair); }
 .topInner { height: 58px; display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 16px; }
-.seal { width: 28px; height: 28px; display: grid; place-items: center; background: var(--red); color: #fbf2e8; font-family: var(--serif); font-weight: 900; font-size: 16px; border-radius: 3px; transform: rotate(-5deg); }
+.seal { display: block; flex-shrink: 0; transform: rotate(-3deg); }
 .nav { display: none; margin-left: auto; gap: 26px; font-size: 14px; color: var(--ink-2); }
 .nav a { padding: 8px 0; }
 .nav a:hover { color: var(--red); }

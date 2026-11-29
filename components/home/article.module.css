@@ -31,4 +31,4 @@
 .prose blockquote { border-left: 3px solid var(--red); padding-left: 18px; font-family: var(--serif); }
 
 .end { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
-.seal { width: 24px; height: 24px; display: grid; place-items: center; background: var(--red); color: #fbf2e8; font-family: var(--serif); font-weight: 900; font-size: 13px; border-radius: 3px; transform: rotate(-5deg); }
+.seal { display: block; flex-shrink: 0; transform: rotate(-3deg); }

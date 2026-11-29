@@ -95,7 +95,7 @@ export const gamePreferences: GamePreference[] = [
   }
 ];
 
-export const steamProfileUrl = "https://steamcommunity.com/profiles/76561199180646180/games/";
+export const steamProfileUrl = "https://steamcommunity.com/profiles/76561199180646180/";
 
 /**
  * 2026-11-29 同步自 Steam 游戏库（本人登录后导出的页面）。

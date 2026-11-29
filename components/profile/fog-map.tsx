@@ -25,6 +25,7 @@ import {
 } from "@/data/profile";
 import styles from "@/components/profile/fog-map.module.css";
 import type { LocalizedText } from "@/types/content";
+import { Seal } from "@/components/seal";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const STORAGE_KEY = "orion-fog-map-v1";
@@ -197,7 +198,7 @@ export function FogMap() {
       <div className={styles.mapCol}>
         <header className={styles.top}>
           <Link href="/" className={styles.brand}>
-            <span className={styles.seal} aria-hidden="true">荞</span>
+            <Seal size={32} className={styles.seal} />
             <span className={styles.brandName}>蒋荞宇<em>Orion Jiang</em></span>
           </Link>
           <Toggles />

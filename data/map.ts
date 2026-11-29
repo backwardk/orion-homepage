@@ -36,7 +36,7 @@ export const tiles: Tile[] = [
   T("weight", 1, 0, "重", "thread", "困难换来的重量", "Weight earned through difficulty"),
   T("er", 1, 1, "", "game", "艾尔登法环", "Elden Ring", { appId: 1245620 }),
   T("hours", 1, 2, "时", "stat", "3,915.6 小时", "3,915.6 hours"),
-  T("home", 1, 3, "荞", "home", "起点", "Start"),
+  T("home", 1, 3, "蒋", "home", "起点", "Start"),
   T("paradox", 1, 4, "盾", "key", "矛盾", "The paradox"),
   T("cs2", 1, 5, "斗", "versus", "CS2", "CS2", { appId: 730 }),
   T("apex", 1, 6, "斗", "versus", "Apex 英雄", "Apex Legends", { appId: 1172470 }),
