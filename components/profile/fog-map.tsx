@@ -244,7 +244,14 @@ export function FogMap() {
               return (
                 <g key={tile.id} className={`${styles.tile} ${styles[`k_${tile.kind}`] ?? ""}`} aria-hidden="true">
                   <polygon points={hexPoints(tile, 0.95)} className={styles.hexFill} />
-                  {tile.kind === "game" && cover ? (
+                  {tile.kind === "home" ? (
+                    <>
+                      <mask id="seal-mask" maskUnits="userSpaceOnUse" x={x - 30} y={y - 30} width={60} height={60} style={{ maskType: "alpha" }}>
+                        <image href={`${basePath}/art/seal.png`} x={x - 30} y={y - 30} width={60} height={60} />
+                      </mask>
+                      <rect x={x - 30} y={y - 30} width={60} height={60} className={styles.sealFill} mask="url(#seal-mask)" transform={`rotate(-3 ${x} ${y})`} />
+                    </>
+                  ) : tile.kind === "game" && cover ? (
                     <image href={`${basePath}${cover}`} x={x - W / 2} y={y - R} width={W} height={R * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#clip-${tile.id})`} className={styles.coverImg} />
                   ) : (
                     <>
@@ -329,7 +336,11 @@ export function FogMap() {
                 <span className={styles.gutter}>{turnLabel(turn)}</span>
                 <div className={styles.entryMain}>
                   <header className={styles.entryHead}>
-                    <span className={styles.entryGlyph} aria-hidden="true">{tile.glyph || "存"}</span>
+                    {tile.kind === "home" ? (
+                      <Seal size={52} className={styles.entrySeal} />
+                    ) : (
+                      <span className={styles.entryGlyph} aria-hidden="true">{tile.glyph || "存"}</span>
+                    )}
                     <span>
                       <span className={styles.entryKind}>{t(kindLabel[tile.kind])}</span>
                       <h2>{t(tile.title)}</h2>

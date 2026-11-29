@@ -80,8 +80,9 @@
 .tinyLabel { font-family: var(--sans); font-size: 9.5px; text-anchor: middle; fill: var(--ink-2); letter-spacing: 0.02em; }
 .coverImg { filter: saturate(0.85) contrast(1.05); }
 
-.k_home .hexFill { fill: var(--red); stroke: var(--red); }
-.k_home .glyph { fill: #fbf2e8; }
+.k_home .hexFill { fill: var(--tile); stroke: var(--red); stroke-width: 2; }
+.sealFill { fill: var(--red); }
+.entrySeal { transform: rotate(-3deg); }
 .k_thread .glyph { fill: var(--red); }
 .k_key .hexFill { fill: var(--paper-2); }
 .k_key .glyph { fill: var(--ink); }
