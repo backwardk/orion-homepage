@@ -1,5 +1,5 @@
-import { PersonalHomepage } from "@/components/personal-homepage";
+import { ProfileHome } from "@/components/profile/profile-home";
 
 export default function Home() {
-  return <PersonalHomepage />;
+  return <ProfileHome />;
 }

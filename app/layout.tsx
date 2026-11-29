@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_SC } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/data/site-config";
@@ -16,6 +16,21 @@ const notoSansSc = Noto_Sans_SC({
   display: "swap",
   variable: "--font-noto-sans-sc",
   weight: ["300", "400", "500", "600", "700"]
+});
+
+const notoSerifSc = Noto_Serif_SC({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-noto-serif-sc",
+  weight: ["500", "700", "900"],
+  preload: false
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-plex-mono",
+  weight: ["400", "500"]
 });
 
 export const metadata: Metadata = {
@@ -69,7 +84,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <body className={`${inter.variable} ${notoSansSc.variable}`}>
+      <body className={`${inter.variable} ${notoSansSc.variable} ${notoSerifSc.variable} ${plexMono.variable}`}>
         <Providers>{children}</Providers>
         <div className="grain" aria-hidden="true" />
       </body>
